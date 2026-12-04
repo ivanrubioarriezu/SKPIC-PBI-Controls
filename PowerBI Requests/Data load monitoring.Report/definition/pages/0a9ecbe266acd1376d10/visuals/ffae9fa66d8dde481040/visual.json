@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ffae9fa66d8dde481040",
   "position": {
     "x": 1870.0447761194023,
@@ -17,28 +17,17 @@
           "projections": [
             {
               "field": {
-                "HierarchyLevel": {
+                "Column": {
                   "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "CORP_GHG DTbl_RenewableElectricity"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Fiscal_Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
+                    "SourceRef": {
+                      "Entity": "CORP_GHG DTbl_RenewableElectricity"
                     }
                   },
-                  "Level": "Year"
+                  "Property": "Year"
                 }
               },
-              "queryRef": "CORP_GHG DTbl_RenewableElectricity.Fiscal_Date.Variation.Date Hierarchy.Year",
-              "nativeQueryRef": "Fiscal_Date Year",
+              "queryRef": "CORP_GHG DTbl_RenewableElectricity.Year",
+              "nativeQueryRef": "Sum of Year",
               "active": true
             }
           ]
@@ -82,34 +71,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "HierarchyLevel": {
-                "Expression": {
-                  "Hierarchy": {
-                    "Expression": {
-                      "PropertyVariationSource": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "CORP_GHG DTbl_RenewableElectricity"
-                          }
-                        },
-                        "Name": "Variation",
-                        "Property": "Fiscal_Date"
-                      }
-                    },
-                    "Hierarchy": "Date Hierarchy"
-                  }
-                },
-                "Level": "Year"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
@@ -137,7 +98,7 @@
                           "Entity": "CORP_GHG DTbl_RenewableElectricity"
                         }
                       },
-                      "Property": "Dot Color Target GHG ren"
+                      "Property": "Dot Color Target GHG"
                     }
                   }
                 }
@@ -286,20 +247,6 @@
         }
       ],
       "columnWidth": [
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "105.52967542947374D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "CORP_GHG DTbl_RenewableElectricity.Fiscal_Date.Variation.Date Hierarchy.Year"
-          }
-        },
         {
           "properties": {
             "value": {

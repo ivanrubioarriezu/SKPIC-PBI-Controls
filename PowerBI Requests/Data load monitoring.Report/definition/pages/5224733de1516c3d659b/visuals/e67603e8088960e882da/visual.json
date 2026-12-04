@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e67603e8088960e882da",
   "position": {
     "x": 1391.55672823219,
@@ -17,28 +17,17 @@
           "projections": [
             {
               "field": {
-                "HierarchyLevel": {
+                "Column": {
                   "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "CS_SHF DMTbl_SHF (2)"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Fiscal_Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
+                    "SourceRef": {
+                      "Entity": "CS_SHF DMTbl_SHF (2)"
                     }
                   },
-                  "Level": "Year"
+                  "Property": "Fiscal_Year"
                 }
               },
-              "queryRef": "CS_SHF DMTbl_SHF (2).Fiscal_Date.Variation.Date Hierarchy.Year",
-              "nativeQueryRef": "Fiscal_Date Year",
+              "queryRef": "CS_SHF DMTbl_SHF (2).Fiscal_Year",
+              "nativeQueryRef": "Fiscal_Year",
               "active": true
             }
           ]
@@ -48,24 +37,13 @@
         "sort": [
           {
             "field": {
-              "HierarchyLevel": {
+              "Column": {
                 "Expression": {
-                  "Hierarchy": {
-                    "Expression": {
-                      "PropertyVariationSource": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "CS_SHF DMTbl_SHF (2)"
-                          }
-                        },
-                        "Name": "Variation",
-                        "Property": "Fiscal_Date"
-                      }
-                    },
-                    "Hierarchy": "Date Hierarchy"
+                  "SourceRef": {
+                    "Entity": "CS_SHF DMTbl_SHF (2)"
                   }
                 },
-                "Level": "Year"
+                "Property": "Fiscal_Year"
               }
             },
             "direction": "Descending"
@@ -108,8 +86,8 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "l",
-                    "Entity": "LocalDateTable_ed3fe2ce-3a21-49c2-90a7-6c3e856a306d",
+                    "Name": "c",
+                    "Entity": "CS_SHF DMTbl_SHF (2)",
                     "Type": 0
                   }
                 ],
@@ -122,10 +100,10 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Source": "l"
+                                  "Source": "c"
                                 }
                               },
-                              "Property": "Year"
+                              "Property": "Fiscal_Year"
                             }
                           }
                         ],
@@ -137,67 +115,6 @@
                               }
                             }
                           ]
-                        ]
-                      }
-                    },
-                    "Annotations": {
-                      "filterExpressionMetadata": {
-                        "expressions": [
-                          {
-                            "HierarchyLevel": {
-                              "Expression": {
-                                "Hierarchy": {
-                                  "Expression": {
-                                    "PropertyVariationSource": {
-                                      "Expression": {
-                                        "SourceRef": {
-                                          "Entity": "CS_SHF DMTbl_SHF (2)"
-                                        }
-                                      },
-                                      "Name": "Variation",
-                                      "Property": "Fiscal_Date"
-                                    }
-                                  },
-                                  "Hierarchy": "Date Hierarchy"
-                                }
-                              },
-                              "Level": "Year"
-                            }
-                          }
-                        ],
-                        "decomposedIdentities": {
-                          "values": [
-                            [
-                              {
-                                "0": [
-                                  {
-                                    "Literal": {
-                                      "Value": "2026L"
-                                    }
-                                  }
-                                ]
-                              }
-                            ]
-                          ],
-                          "columns": [
-                            {
-                              "value": {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "LocalDateTable_ed3fe2ce-3a21-49c2-90a7-6c3e856a306d"
-                                    }
-                                  },
-                                  "Property": "Year"
-                                }
-                              }
-                            }
-                          ]
-                        },
-                        "valueMap": [
-                          {
-                            "0": "2026"
-                          }
                         ]
                       }
                     }

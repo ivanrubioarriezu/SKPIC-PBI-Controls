@@ -1,5 +1,5 @@
 table 'PH_WH DTbl_AllUserAndCYPValues'
-	lineageTag: c83daa41-9e9c-458f-b1c8-0e78418a21c4
+	lineageTag: f2841335-c78f-41b6-8716-cc725b8d6c3d
 
 	measure 's ph' = ```
 			
@@ -15,7 +15,7 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 			RETURN
 			    IF ( ISBLANK(anyValue), BLANK(), "●" )
 			```
-		lineageTag: 13a645de-45bd-488e-89db-f43468ceded5
+		lineageTag: 3db1b9fa-aad1-4a58-97d9-20808d8fed21
 
 	measure 'Dot Color ph' =
 			
@@ -35,47 +35,14 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 			        BLANK(),
 			        IF ( prelim = TRUE(), "#D9D9D9", "#00AEEF" )
 			    )
-		lineageTag: 53cc3ca2-1a0b-4d76-ae10-6214b3591811
-
-	measure 'ACT YTD ph' =
-			
-			DIVIDE( SUM('PH_WH DTbl_AllUserAndCYPValues'[User_Value_Actual_YtD]), 1000000 )
-		lineageTag: c79ee95c-5e67-499b-8e30-bd9e8b624e29
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Plan YTD ph' =
-			
-			DIVIDE( SUM('PH_WH DTbl_AllUserAndCYPValues'[User_Value_Plan_YtD]), 1000000 )
-		lineageTag: 64335455-ec10-4325-a7a7-78af7aeb3763
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'FC1 YTD ph' =
-			
-			DIVIDE( SUM('PH_WH DTbl_AllUserAndCYPValues'[User_Value_Forecast1_YtD]), 1000000 )
-		lineageTag: 015cb3f2-c148-4544-bb97-eb4de514c255
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'FC2 YTD ph' =
-			
-			DIVIDE( SUM('PH_WH DTbl_AllUserAndCYPValues'[User_Value_Forecast2_YtD]), 1000000 )
-		lineageTag: 7a842f66-10bd-4fab-beb0-e68e781b2ed6
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'FC3 YTD ph' =
-			
-			DIVIDE( SUM('PH_WH DTbl_AllUserAndCYPValues'[User_Value_Forecast3_YtD]), 1000000 )
-		lineageTag: 38f264f1-838b-4615-8dff-f7db50887dc2
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		lineageTag: 03d16545-a0f7-4b9e-9962-5549def18218
 
 	column Fiscal_Year
 		dataType: int64
+		isNullable: false
 		formatString: 0
-		lineageTag: 796232a9-5639-4be2-b0bb-77f06538e0be
+		sourceProviderType: smallint
+		lineageTag: 1681cb80-ce26-4195-bc15-80425c111970
 		summarizeBy: sum
 		sourceColumn: Fiscal_Year
 
@@ -83,8 +50,10 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column Fiscal_Month
 		dataType: int64
+		isNullable: false
 		formatString: 0
-		lineageTag: ac988ab1-d89c-4da6-a89e-ba0d330ffc9b
+		sourceProviderType: int
+		lineageTag: 228b36bc-4b8b-427c-9498-22b59cb893c5
 		summarizeBy: sum
 		sourceColumn: Fiscal_Month
 
@@ -92,8 +61,10 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column Fiscal_Period
 		dataType: int64
+		isNullable: false
 		formatString: 0
-		lineageTag: 9b81fa0d-5328-47bc-a01a-ae171b2d0512
+		sourceProviderType: int
+		lineageTag: 5f1e3546-d8a2-4f55-a961-37a94c286780
 		summarizeBy: sum
 		sourceColumn: Fiscal_Period
 
@@ -101,7 +72,9 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column Geographical_Location
 		dataType: string
-		lineageTag: 1b3a8daa-a8ea-41d0-ac1c-d8f77c0b269b
+		isNullable: false
+		sourceProviderType: nvarchar(255)
+		lineageTag: 9d7cf9d1-c072-49d4-8438-32535d47f245
 		summarizeBy: none
 		sourceColumn: Geographical_Location
 
@@ -109,7 +82,8 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column Income_Group
 		dataType: string
-		lineageTag: f313cc12-30e6-47e0-af41-7a33ca698814
+		sourceProviderType: nvarchar(255)
+		lineageTag: 0b341fbb-92f9-446a-8d53-cbdb99b46a6b
 		summarizeBy: none
 		sourceColumn: Income_Group
 
@@ -117,7 +91,9 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column Product_Description
 		dataType: string
-		lineageTag: 19c9990e-d093-4191-b4a1-bf56202af8a6
+		isNullable: false
+		sourceProviderType: nvarchar(255)
+		lineageTag: 5b531194-1fea-491a-8076-7b115f827b27
 		summarizeBy: none
 		sourceColumn: Product_Description
 
@@ -125,7 +101,8 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column Product_Category_Description
 		dataType: string
-		lineageTag: 85e0163f-0d1a-48a9-ab88-ea71cf040b1f
+		sourceProviderType: nvarchar(255)
+		lineageTag: 6f3c7738-e28e-480c-ad42-7ebb6400747a
 		summarizeBy: none
 		sourceColumn: Product_Category_Description
 
@@ -133,7 +110,9 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column Sector
 		dataType: string
-		lineageTag: 8884a6a5-7058-4132-8800-016fc96aefee
+		isNullable: false
+		sourceProviderType: nvarchar(255)
+		lineageTag: a9a96311-7112-4d00-aef8-2049aa98eed6
 		summarizeBy: none
 		sourceColumn: Sector
 
@@ -141,7 +120,8 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column User_Value_Actual
 		dataType: double
-		lineageTag: 5eac605e-c31f-40b5-9385-5848f55dca77
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 7811537d-f304-4e14-90f4-e7e3fa90952a
 		summarizeBy: sum
 		sourceColumn: User_Value_Actual
 
@@ -149,9 +129,21 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column User_Value_Actual_YtD
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 643fc246-9304-425c-885b-5282ce5f6151
+		summarizeBy: sum
+		sourceColumn: User_Value_Actual_YtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column User_Value_Order_Quantity
 		dataType: double
-		lineageTag: 86db0f0c-bcdc-4171-8801-604c3ceb3820
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 5c0cb31d-5351-4e53-a40c-b56dafb88363
 		summarizeBy: sum
 		sourceColumn: User_Value_Order_Quantity
 
@@ -159,9 +151,21 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column User_Value_Order_Quantity_YtD
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 1686e168-b97d-4873-a01d-3b0f6555d065
+		summarizeBy: sum
+		sourceColumn: User_Value_Order_Quantity_YtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Cyp_Value_Actual
 		dataType: double
-		lineageTag: c6bb1712-e0b8-480b-83d9-97e26c92e719
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 23d6c5af-fcc5-4240-91fa-7cf1a68eaeb4
 		summarizeBy: sum
 		sourceColumn: Cyp_Value_Actual
 
@@ -169,9 +173,21 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column Cyp_Value_Actual_YtD
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 51f45ae5-ef73-4863-9691-30a005cd88da
+		summarizeBy: sum
+		sourceColumn: Cyp_Value_Actual_YtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Cyp_Value_Order_Quantity
 		dataType: double
-		lineageTag: 87b81589-cf1b-4895-9ec2-2aa67bf0053b
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 07a1c922-ce8b-4c47-833c-fd65e0535dd9
 		summarizeBy: sum
 		sourceColumn: Cyp_Value_Order_Quantity
 
@@ -179,9 +195,21 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column Cyp_Value_Order_Quantity_YtD
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 08875eb5-5989-490e-87ff-70bd220cfb4b
+		summarizeBy: sum
+		sourceColumn: Cyp_Value_Order_Quantity_YtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column User_Value_Plan_Year_Total
 		dataType: double
-		lineageTag: d13569dc-f04b-4b0e-96e5-4f0d55e7e249
+		sourceProviderType: decimal(20, 5)
+		lineageTag: b1b2ec3b-4663-4239-8734-3070fa7fba09
 		summarizeBy: sum
 		sourceColumn: User_Value_Plan_Year_Total
 
@@ -191,7 +219,8 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column Cyp_Value_Plan_Year_Total
 		dataType: double
-		lineageTag: 68ba8cbb-032e-421b-87f3-921f6f977e6f
+		sourceProviderType: decimal(20, 5)
+		lineageTag: be789685-e8bf-410b-a791-801d9b8c11d4
 		summarizeBy: sum
 		sourceColumn: Cyp_Value_Plan_Year_Total
 
@@ -201,7 +230,8 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column User_Value_Forecast_Year_Total
 		dataType: double
-		lineageTag: 49f1b813-f7c1-4be2-9c20-5eea4a61d9d2
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 63d00060-b108-4dd2-a320-df1779f4479b
 		summarizeBy: sum
 		sourceColumn: User_Value_Forecast_Year_Total
 
@@ -211,7 +241,8 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column Cyp_Value_Forecast_Year_Total
 		dataType: double
-		lineageTag: c40294dc-7978-44dd-9d26-a06946ebd698
+		sourceProviderType: decimal(20, 5)
+		lineageTag: ebf8c827-d724-429d-9226-a26dfdcf4510
 		summarizeBy: sum
 		sourceColumn: Cyp_Value_Forecast_Year_Total
 
@@ -219,9 +250,142 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column User_Value_Actual_PYtD
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 870a8e33-96ee-41b4-843d-cb9a2c8f5b8d
+		summarizeBy: sum
+		sourceColumn: User_Value_Actual_PYtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cyp_Value_Actual_PYtD
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 2ae2ce96-ba68-4bc2-b872-41bb2a340926
+		summarizeBy: sum
+		sourceColumn: Cyp_Value_Actual_PYtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cyp_Value_Actual_BFY_Not_Used
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 0a8845fe-f908-4af8-a03f-3a35b8771d95
+		summarizeBy: sum
+		sourceColumn: Cyp_Value_Actual_BFY_Not_Used
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cyp_Value_Actual_BHY_Not_Used
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 9aa85e64-9049-452c-9f99-6669bc8e59c2
+		summarizeBy: sum
+		sourceColumn: Cyp_Value_Actual_BHY_Not_Used
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cyp_Value_Actual_BYtD_Not_Used
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 41cfd901-cd28-45d9-9ce7-3e6817853b90
+		summarizeBy: sum
+		sourceColumn: Cyp_Value_Actual_BYtD_Not_Used
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cyp_Value_Actual_PFY_Not_Used
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 437339fe-87c5-47e5-b1ca-a4b53260fdb9
+		summarizeBy: sum
+		sourceColumn: Cyp_Value_Actual_PFY_Not_Used
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cyp_Value_Actual_PHY_Not_Used
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 5ecbd6c9-d291-4e88-83f8-484c0db809c5
+		summarizeBy: sum
+		sourceColumn: Cyp_Value_Actual_PHY_Not_Used
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column User_Value_Actual_BFY
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: a8afa98b-b2dc-4699-9d0c-2b0949f5d418
+		summarizeBy: sum
+		sourceColumn: User_Value_Actual_BFY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column User_Value_Actual_BHY
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: cf92a708-63fa-41cd-9aa3-aedb90da027c
+		summarizeBy: sum
+		sourceColumn: User_Value_Actual_BHY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column User_Value_Actual_BYtD_Not_Used
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 8732143f-3577-45d7-840b-e66766f9fed3
+		summarizeBy: sum
+		sourceColumn: User_Value_Actual_BYtD_Not_Used
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column User_Value_Actual_PFY
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 9b1c2f1e-2576-44b8-bb11-84a546c4bb4f
+		summarizeBy: sum
+		sourceColumn: User_Value_Actual_PFY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column User_Value_Actual_PHY
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: a738844a-6202-4e80-8513-951857289dd9
+		summarizeBy: sum
+		sourceColumn: User_Value_Actual_PHY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Region
 		dataType: string
-		lineageTag: 902be91e-49a2-49c4-81f7-e7324786abda
+		sourceProviderType: nvarchar(255)
+		lineageTag: 5b0aee4b-ef62-4bd4-9a9f-8fadfdbcae33
 		summarizeBy: none
 		sourceColumn: Region
 
@@ -230,14 +394,10 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 	column Fiscal_Date
 		dataType: dateTime
 		formatString: Long Date
-		lineageTag: 9be18719-e19e-471a-a41f-ca0c945beb85
+		sourceProviderType: date
+		lineageTag: ed1d3b57-59aa-4c33-a1a7-c2fab9713f9a
 		summarizeBy: none
 		sourceColumn: Fiscal_Date
-
-		variation Variation
-			isDefault
-			relationship: d041449e-c77c-4db4-8124-5e59b8775783
-			defaultHierarchy: LocalDateTable_9d349a18-d6b5-43c9-88a4-98dd79ce11e3.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -246,7 +406,8 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 	column Is_Preliminary
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 819a790f-ce14-4a94-bea3-a86f1d1130c0
+		sourceProviderType: bit
+		lineageTag: ad523866-d00a-4c38-ad4b-6f7639cf83a8
 		summarizeBy: none
 		sourceColumn: Is_Preliminary
 
@@ -254,35 +415,96 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column Valid_From
 		dataType: dateTime
+		isNullable: false
 		formatString: General Date
-		lineageTag: 1319a204-46c2-4700-b133-200643a27c39
+		sourceProviderType: datetime2
+		lineageTag: 51f0bdfe-7516-4bc0-9f5a-d7fcee6d5c65
 		summarizeBy: none
 		sourceColumn: Valid_From
-
-		variation Variation
-			isDefault
-			relationship: c67b220f-0a33-44db-9f83-3c3a61cb1d20
-			defaultHierarchy: LocalDateTable_78c1aecf-bdb6-48d8-98a6-695f61a7ea18.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
 	column Valid_To
 		dataType: dateTime
+		isNullable: false
 		formatString: General Date
-		lineageTag: 44a5c7dd-ae13-43bc-9a54-268b00ab9f71
+		sourceProviderType: datetime2
+		lineageTag: 8fabb9e2-3611-4da0-9abf-bd878908db39
 		summarizeBy: none
 		sourceColumn: Valid_To
 
-		variation Variation
-			isDefault
-			relationship: 1868f105-c5d6-48f2-b133-cfcf0e74cbe3
-			defaultHierarchy: LocalDateTable_f7b9c672-2b77-4c91-ae5e-09e619949a75.'Date Hierarchy'
+		annotation SummarizationSetBy = Automatic
+
+	column User_Value_Forecast1_YtD
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: b63e60b5-1a3d-4acf-9cb0-fc47e66515ba
+		summarizeBy: sum
+		sourceColumn: User_Value_Forecast1_YtD
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cyp_Value_Forecast1_YtD
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: e20e6d9b-4456-4fff-849c-1e9a4acca864
+		summarizeBy: sum
+		sourceColumn: Cyp_Value_Forecast1_YtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column User_Value_Forecast2_YtD
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 495f4fcd-f00f-4c6c-bae8-cf9ec3c6ada2
+		summarizeBy: sum
+		sourceColumn: User_Value_Forecast2_YtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cyp_Value_Forecast2_YtD
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 47ce9629-5757-4983-9932-73bdfd27dc54
+		summarizeBy: sum
+		sourceColumn: Cyp_Value_Forecast2_YtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column User_Value_Forecast3_YtD
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: d326ce31-ff1b-4444-93ce-55042b3200f2
+		summarizeBy: sum
+		sourceColumn: User_Value_Forecast3_YtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cyp_Value_Forecast3_YtD
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 2a234b85-5c27-4f9a-82d8-ade0238f2d80
+		summarizeBy: sum
+		sourceColumn: Cyp_Value_Forecast3_YtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column User_Value_Forecast1_Year_Total
 		dataType: double
-		lineageTag: 4275d11e-be0d-47df-b855-47c2659e3792
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 4658b5ad-8f71-4313-a253-b51d997c1880
 		summarizeBy: sum
 		sourceColumn: User_Value_Forecast1_Year_Total
 
@@ -292,7 +514,8 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column Cyp_Value_Forecast1_Year_Total
 		dataType: double
-		lineageTag: 6ea305f0-9ff4-4b18-889e-a36af67d9b25
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 7a5c6944-492d-4596-953a-ded62b7c4c16
 		summarizeBy: sum
 		sourceColumn: Cyp_Value_Forecast1_Year_Total
 
@@ -302,7 +525,8 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column User_Value_Forecast2_Year_Total
 		dataType: double
-		lineageTag: a46aa8fb-bf90-4ad6-b2e3-0e35dbbc0046
+		sourceProviderType: decimal(20, 5)
+		lineageTag: e234d515-b733-4111-ac5f-3c8192657064
 		summarizeBy: sum
 		sourceColumn: User_Value_Forecast2_Year_Total
 
@@ -312,7 +536,8 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column Cyp_Value_Forecast2_Year_Total
 		dataType: double
-		lineageTag: 56f7467e-9ade-4777-b183-1585f89a46f2
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 70d2d43a-1d83-41c6-b774-8eaaa7e1e6b7
 		summarizeBy: sum
 		sourceColumn: Cyp_Value_Forecast2_Year_Total
 
@@ -322,7 +547,8 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column User_Value_Forecast3_Year_Total
 		dataType: double
-		lineageTag: 1baaebaf-d52e-4710-a804-49113c429fd8
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 15c73e13-fd9b-49c8-89c8-eb55c6e84719
 		summarizeBy: sum
 		sourceColumn: User_Value_Forecast3_Year_Total
 
@@ -332,7 +558,8 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 	column Cyp_Value_Forecast3_Year_Total
 		dataType: double
-		lineageTag: 4aae67f4-3d81-40b7-84b6-dea212f829e2
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 33c71ef3-b6d3-49da-88c1-5e9d9a453638
 		summarizeBy: sum
 		sourceColumn: Cyp_Value_Forecast3_Year_Total
 
@@ -340,310 +567,38 @@ table 'PH_WH DTbl_AllUserAndCYPValues'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column User_Value_Actual_Ytd
+	column User_Value_Plan_YtD
 		dataType: double
-		lineageTag: b02c50f4-2ef4-494c-a148-4a387ab66f48
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 87b946c6-c1ed-4cea-b4f5-45ce763b0f48
 		summarizeBy: sum
-		sourceColumn: User_Value_Actual_Ytd
+		sourceColumn: User_Value_Plan_YtD
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column User_Value_Order_Quantity_Ytd
+	column Cyp_Value_Plan_YtD
 		dataType: double
-		lineageTag: e603a4e7-e69d-43a0-8681-95a0864c041d
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 8f105602-517c-4c19-b033-309583613e12
 		summarizeBy: sum
-		sourceColumn: User_Value_Order_Quantity_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Cyp_Value_Actual_Ytd
-		dataType: double
-		lineageTag: f60d844f-3850-4e91-8ef6-7a1254ab65c9
-		summarizeBy: sum
-		sourceColumn: Cyp_Value_Actual_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Cyp_Value_Order_Quantity_Ytd
-		dataType: double
-		lineageTag: 77606cb8-fa33-48cf-bc77-0113efaf5fcc
-		summarizeBy: sum
-		sourceColumn: Cyp_Value_Order_Quantity_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column User_Value_Actual_Pytd
-		dataType: double
-		lineageTag: aae932b1-2755-4da9-bc37-b80f1f5ded7f
-		summarizeBy: sum
-		sourceColumn: User_Value_Actual_Pytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Cyp_Value_Actual_Pytd
-		dataType: double
-		lineageTag: 63127994-a746-456b-afc4-9fa519c3b640
-		summarizeBy: sum
-		sourceColumn: Cyp_Value_Actual_Pytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Cyp_Value_Actual_Bfy_Not_Used
-		dataType: double
-		lineageTag: 06883ac6-6ac1-4ea4-859f-27f5413fbd0b
-		summarizeBy: sum
-		sourceColumn: Cyp_Value_Actual_Bfy_Not_Used
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Cyp_Value_Actual_Bhy_Not_Used
-		dataType: double
-		lineageTag: e139b140-d193-40c1-81fb-24deb1337f81
-		summarizeBy: sum
-		sourceColumn: Cyp_Value_Actual_Bhy_Not_Used
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Cyp_Value_Actual_Bytd_Not_Used
-		dataType: double
-		lineageTag: d7ab3c69-7164-423d-b784-4388fc3a3968
-		summarizeBy: sum
-		sourceColumn: Cyp_Value_Actual_Bytd_Not_Used
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Cyp_Value_Actual_Pfy_Not_Used
-		dataType: double
-		lineageTag: cad87ac9-a7a2-4e77-b4e3-4dcda40c48c6
-		summarizeBy: sum
-		sourceColumn: Cyp_Value_Actual_Pfy_Not_Used
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Cyp_Value_Actual_Phy_Not_Used
-		dataType: double
-		lineageTag: fe467638-8091-414d-9152-f32e140eb75e
-		summarizeBy: sum
-		sourceColumn: Cyp_Value_Actual_Phy_Not_Used
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column User_Value_Actual_Bfy
-		dataType: double
-		lineageTag: 750c3656-69c9-44c7-92aa-6e09ee85eac7
-		summarizeBy: sum
-		sourceColumn: User_Value_Actual_Bfy
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column User_Value_Actual_Bhy
-		dataType: double
-		lineageTag: 50b99404-224b-4ff0-9ef2-a22293f8db0e
-		summarizeBy: sum
-		sourceColumn: User_Value_Actual_Bhy
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column User_Value_Actual_Bytd_Not_Used
-		dataType: double
-		lineageTag: bf0a9f6f-c368-45a0-b924-7c1e0f7e4627
-		summarizeBy: sum
-		sourceColumn: User_Value_Actual_Bytd_Not_Used
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column User_Value_Actual_Pfy
-		dataType: double
-		lineageTag: d3a99fc6-7a76-41d1-85a0-801c62f63bf8
-		summarizeBy: sum
-		sourceColumn: User_Value_Actual_Pfy
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column User_Value_Actual_Phy
-		dataType: double
-		lineageTag: 230d57fa-a817-4ec6-88c6-5985b2640292
-		summarizeBy: sum
-		sourceColumn: User_Value_Actual_Phy
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column User_Value_Forecast1_Ytd
-		dataType: double
-		lineageTag: 92d1f416-b8a6-4c3c-a859-7464461a3f84
-		summarizeBy: sum
-		sourceColumn: User_Value_Forecast1_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Cyp_Value_Forecast1_Ytd
-		dataType: double
-		lineageTag: 17e41ba0-2087-4f83-a5c3-543f345bbdec
-		summarizeBy: sum
-		sourceColumn: Cyp_Value_Forecast1_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column User_Value_Forecast2_Ytd
-		dataType: double
-		lineageTag: a32a30b6-8a49-459c-b8d9-95f132b60043
-		summarizeBy: sum
-		sourceColumn: User_Value_Forecast2_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Cyp_Value_Forecast2_Ytd
-		dataType: double
-		lineageTag: 97aab5c7-8e28-4533-bdbb-e853b42dca6b
-		summarizeBy: sum
-		sourceColumn: Cyp_Value_Forecast2_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column User_Value_Forecast3_Ytd
-		dataType: double
-		lineageTag: 547ad426-9ae5-41d0-beaf-7f7e7f80d6b2
-		summarizeBy: sum
-		sourceColumn: User_Value_Forecast3_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Cyp_Value_Forecast3_Ytd
-		dataType: double
-		lineageTag: 9160c867-0324-452e-88fe-6a79e8bb07d1
-		summarizeBy: sum
-		sourceColumn: Cyp_Value_Forecast3_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column User_Value_Plan_Ytd
-		dataType: double
-		lineageTag: 4b92c905-5e38-40e3-a871-92393fc20aae
-		summarizeBy: sum
-		sourceColumn: User_Value_Plan_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Cyp_Value_Plan_Ytd
-		dataType: double
-		lineageTag: f963e7af-76f0-4f80-9a69-1079dd1c900b
-		summarizeBy: sum
-		sourceColumn: Cyp_Value_Plan_Ytd
+		sourceColumn: Cyp_Value_Plan_YtD
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition 'PH_WH DTbl_AllUserAndCYPValues' = m
-		mode: import
-		source = ```
+		mode: directQuery
+		source =
 				let
-				    Source = Value.NativeQuery(Databricks.Catalogs(hostname, httpPath, [Catalog=Catalogue, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=Catalogue,Kind="Database"]}[Data], 
-				    "SELECT
-				    fiscal_year AS Fiscal_Year,
-				    fiscal_month AS Fiscal_Month,
-				    fiscal_period AS Fiscal_Period,
-				    geographical_location AS Geographical_Location,
-				    income_group AS Income_Group,
-				    product_description AS Product_Description,
-				    product_category_description AS Product_Category_Description,
-				    sector AS Sector,
-				    user_value_actual AS User_Value_Actual,
-				    user_value_actual_ytd AS User_Value_Actual_Ytd,
-				    user_value_order_quantity AS User_Value_Order_Quantity,
-				    user_value_order_quantity_ytd AS User_Value_Order_Quantity_Ytd,
-				    cyp_value_actual AS Cyp_Value_Actual,
-				    cyp_value_actual_ytd AS Cyp_Value_Actual_Ytd,
-				    cyp_value_order_quantity AS Cyp_Value_Order_Quantity,
-				    cyp_value_order_quantity_ytd AS Cyp_Value_Order_Quantity_Ytd,
-				    user_value_plan_year_total AS User_Value_Plan_Year_Total,
-				    cyp_value_plan_year_total AS Cyp_Value_Plan_Year_Total,
-				    user_value_forecast_year_total AS User_Value_Forecast_Year_Total,
-				    cyp_value_forecast_year_total AS Cyp_Value_Forecast_Year_Total,
-				    user_value_actual_pytd AS User_Value_Actual_Pytd,
-				    cyp_value_actual_pytd AS Cyp_Value_Actual_Pytd,
-				    cyp_value_actual_bfy_not_used AS Cyp_Value_Actual_Bfy_Not_Used,
-				    cyp_value_actual_bhy_not_used AS Cyp_Value_Actual_Bhy_Not_Used,
-				    cyp_value_actual_bytd_not_used AS Cyp_Value_Actual_Bytd_Not_Used,
-				    cyp_value_actual_pfy_not_used AS Cyp_Value_Actual_Pfy_Not_Used,
-				    cyp_value_actual_phy_not_used AS Cyp_Value_Actual_Phy_Not_Used,
-				    user_value_actual_bfy AS User_Value_Actual_Bfy,
-				    user_value_actual_bhy AS User_Value_Actual_Bhy,
-				    user_value_actual_bytd_not_used AS User_Value_Actual_Bytd_Not_Used,
-				    user_value_actual_pfy AS User_Value_Actual_Pfy,
-				    user_value_actual_phy AS User_Value_Actual_Phy,
-				    region AS Region,
-				    fiscal_date AS Fiscal_Date,
-				    is_preliminary AS Is_Preliminary,
-				    valid_from AS Valid_From,
-				    valid_to AS Valid_To,
-				    user_value_forecast1_ytd AS User_Value_Forecast1_Ytd,
-				    cyp_value_forecast1_ytd AS Cyp_Value_Forecast1_Ytd,
-				    user_value_forecast2_ytd AS User_Value_Forecast2_Ytd,
-				    cyp_value_forecast2_ytd AS Cyp_Value_Forecast2_Ytd,
-				    user_value_forecast3_ytd AS User_Value_Forecast3_Ytd,
-				    cyp_value_forecast3_ytd AS Cyp_Value_Forecast3_Ytd,
-				    user_value_forecast1_year_total AS User_Value_Forecast1_Year_Total,
-				    cyp_value_forecast1_year_total AS Cyp_Value_Forecast1_Year_Total,
-				    user_value_forecast2_year_total AS User_Value_Forecast2_Year_Total,
-				    cyp_value_forecast2_year_total AS Cyp_Value_Forecast2_Year_Total,
-				    user_value_forecast3_year_total AS User_Value_Forecast3_Year_Total,
-				    cyp_value_forecast3_year_total AS Cyp_Value_Forecast3_Year_Total,
-				    user_value_plan_ytd AS User_Value_Plan_Ytd,
-				    cyp_value_plan_ytd AS Cyp_Value_Plan_Ytd
-				FROM generaldiscovery_intfc_sustainability_r.sus_skpic_ph_wh_dmt_all_user_and_cyp_values_intfc_view"
-				    , null, [EnableFolding=true])
+				    Source = Sql.Database("sustsqlprod.database.windows.net", "sustsqlproddb"),
+				    PH_WH_DTbl_AllUserAndCYPValues = Source{[Schema="PH_WH",Item="DTbl_AllUserAndCYPValues"]}[Data]
 				in
-				    Source
-				```
-
-	annotation PBI_ResultType = Exception
+				    PH_WH_DTbl_AllUserAndCYPValues
 
 	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
 

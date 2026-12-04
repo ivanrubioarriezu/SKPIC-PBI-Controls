@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e47de6d371d900b13a95",
   "position": {
     "x": 1385.8208955223881,
@@ -24,11 +24,11 @@
                         "PropertyVariationSource": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "CH_UP DMT_KPI (2)"
+                              "Entity": "Calendar"
                             }
                           },
                           "Name": "Variation",
-                          "Property": "Fiscal_Date"
+                          "Property": "Date"
                         }
                       },
                       "Hierarchy": "Date Hierarchy"
@@ -37,8 +37,8 @@
                   "Level": "Year"
                 }
               },
-              "queryRef": "CH_UP DMT_KPI (2).Fiscal_Date.Variation.Date Hierarchy.Year",
-              "nativeQueryRef": "Fiscal_Date Year",
+              "queryRef": "Calendar.Date.Variation.Date Hierarchy.Year",
+              "nativeQueryRef": "Date Year",
               "active": true
             },
             {
@@ -50,11 +50,11 @@
                         "PropertyVariationSource": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "CH_UP DMT_KPI (2)"
+                              "Entity": "Calendar"
                             }
                           },
                           "Name": "Variation",
-                          "Property": "Fiscal_Date"
+                          "Property": "Date"
                         }
                       },
                       "Hierarchy": "Date Hierarchy"
@@ -63,8 +63,8 @@
                   "Level": "Month"
                 }
               },
-              "queryRef": "CH_UP DMT_KPI (2).Fiscal_Date.Variation.Date Hierarchy.Month",
-              "nativeQueryRef": "Fiscal_Date Month",
+              "queryRef": "Calendar.Date.Variation.Date Hierarchy.Month",
+              "nativeQueryRef": "Date Month",
               "active": true
             }
           ]
@@ -83,7 +83,7 @@
                 }
               },
               "queryRef": "CH_UP DMT_KPI (2).s2c",
-              "nativeQueryRef": "s2c"
+              "nativeQueryRef": "s2c1"
             },
             {
               "field": {
@@ -117,7 +117,7 @@
                 }
               },
               "queryRef": "CH_UP DMT_KPI (2).s2c",
-              "nativeQueryRef": "s2c"
+              "nativeQueryRef": "s2c1"
             },
             {
               "field": {
@@ -151,7 +151,7 @@
         "levels": [
           {
             "queryRefs": [
-              "CH_UP DMT_KPI (2).Fiscal_Date.Variation.Date Hierarchy.Year"
+              "Calendar.Date.Variation.Date Hierarchy.Year"
             ],
             "isCollapsed": true,
             "identityKeys": [
@@ -159,7 +159,7 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "LocalDateTable_1424d510-0517-4da2-a3dc-e0ed1741d327"
+                      "Entity": "LocalDateTable_2f33a4fb-bdd5-4c87-923e-3592696c2917"
                     }
                   },
                   "Property": "Year"
@@ -170,7 +170,7 @@
           },
           {
             "queryRefs": [
-              "CH_UP DMT_KPI (2).Fiscal_Date.Variation.Date Hierarchy.Month"
+              "Calendar.Date.Variation.Date Hierarchy.Month"
             ],
             "isCollapsed": true,
             "isPinned": true
@@ -182,7 +182,7 @@
               "identityValues": [
                 {
                   "Literal": {
-                    "Value": "2025L"
+                    "Value": "2026L"
                   }
                 }
               ],

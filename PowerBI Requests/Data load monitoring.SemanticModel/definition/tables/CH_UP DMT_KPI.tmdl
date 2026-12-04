@@ -1,19 +1,5 @@
 table 'CH_UP DMT_KPI'
-	lineageTag: a0ddfe99-fc07-4f56-870d-18f065709f60
-
-	measure 's ch' = ```
-			
-			VAR anyValue =
-			    COALESCE (
-			        SUM('CH_UP DMT_KPI'[Actual_YtD]),
-			        SUM('CH_UP DMT_KPI'[Plan_YtD])
-			      
-			        
-			    )
-			RETURN
-			    IF ( ISBLANK(anyValue), BLANK(), "●" )
-			```
-		lineageTag: 0e66f3ae-75b4-4e58-9248-2e67bb9874d1
+	lineageTag: 669cb284-444a-4ea9-9e0a-7023e86a6eb1
 
 	measure 'Dot Color ch' = ```
 			
@@ -32,12 +18,28 @@ table 'CH_UP DMT_KPI'
 			        IF ( prelim = TRUE(), "#D9D9D9", "#00AEEF" )
 			    )
 			```
-		lineageTag: 3fecd8cc-e7b2-440d-8c06-65de9f2476da
+		lineageTag: 3d8c775b-4aa6-4c64-a830-ec90f543941a
+
+	measure 's ch' = ```
+			
+			VAR anyValue =
+			    COALESCE (
+			        SUM('CH_UP DMT_KPI'[Actual_YtD]),
+			        SUM('CH_UP DMT_KPI'[Plan_YtD])
+			      
+			        
+			    )
+			RETURN
+			    IF ( ISBLANK(anyValue), BLANK(), "●" )
+			```
+		lineageTag: dcf065cd-ad34-4ea0-9235-cbe07ec84138
 
 	column Fiscal_Year
 		dataType: int64
+		isNullable: false
 		formatString: 0
-		lineageTag: 325a132f-2d2d-41f1-928f-3392bf9a9150
+		sourceProviderType: smallint
+		lineageTag: c797348c-5f22-4645-b658-74bc5c988cb5
 		summarizeBy: sum
 		sourceColumn: Fiscal_Year
 
@@ -45,8 +47,10 @@ table 'CH_UP DMT_KPI'
 
 	column Fiscal_Month
 		dataType: int64
+		isNullable: false
 		formatString: 0
-		lineageTag: b6e8b09c-a3e2-4704-b803-9b08970d04f9
+		sourceProviderType: smallint
+		lineageTag: bc5d3878-1573-46b6-b61c-7d4362ba9809
 		summarizeBy: sum
 		sourceColumn: Fiscal_Month
 
@@ -54,8 +58,10 @@ table 'CH_UP DMT_KPI'
 
 	column Fiscal_Period
 		dataType: int64
+		isNullable: false
 		formatString: 0
-		lineageTag: aebdf66e-fe8f-4149-95bf-10a7a1beeea5
+		sourceProviderType: int
+		lineageTag: b1dee40d-acf1-4862-8668-d7688c9a7d93
 		summarizeBy: sum
 		sourceColumn: Fiscal_Period
 
@@ -63,8 +69,10 @@ table 'CH_UP DMT_KPI'
 
 	column Is_Current
 		dataType: boolean
+		isNullable: false
 		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 6fa31343-d908-4362-a484-2fb45306e289
+		sourceProviderType: bit
+		lineageTag: c50e66b7-09d3-4eee-a8ea-53d9259dc5fc
 		summarizeBy: none
 		sourceColumn: Is_Current
 
@@ -72,7 +80,9 @@ table 'CH_UP DMT_KPI'
 
 	column Geographical_Location
 		dataType: string
-		lineageTag: 773e5239-1e31-4361-9735-b064c0ad47a9
+		isNullable: false
+		sourceProviderType: nvarchar(255)
+		lineageTag: 8b495d6d-72a6-4892-b43c-22f434cd9493
 		summarizeBy: none
 		sourceColumn: Geographical_Location
 
@@ -80,7 +90,8 @@ table 'CH_UP DMT_KPI'
 
 	column Region
 		dataType: string
-		lineageTag: e01f92b0-5fb8-493f-94df-344fb131c66f
+		sourceProviderType: nvarchar(255)
+		lineageTag: 33dc0930-3f52-4b3e-96aa-666daa832fbd
 		summarizeBy: none
 		sourceColumn: Region
 
@@ -88,7 +99,8 @@ table 'CH_UP DMT_KPI'
 
 	column Subregion
 		dataType: string
-		lineageTag: 8ebfb5e5-3073-4170-b770-8c87c1e28550
+		sourceProviderType: nvarchar(255)
+		lineageTag: d8dd485a-9508-4f1b-8b74-57aab5b36ca2
 		summarizeBy: none
 		sourceColumn: Subregion
 
@@ -96,7 +108,8 @@ table 'CH_UP DMT_KPI'
 
 	column Impact
 		dataType: string
-		lineageTag: b0305d3a-9a65-4720-b9ca-d59aa42957a4
+		sourceProviderType: nvarchar(10)
+		lineageTag: 7899c58b-8682-4c36-9cc7-b0a95134a26d
 		summarizeBy: none
 		sourceColumn: Impact
 
@@ -104,7 +117,8 @@ table 'CH_UP DMT_KPI'
 
 	column Income_Group
 		dataType: string
-		lineageTag: 79a06917-217d-4125-b71c-73798cc22a98
+		sourceProviderType: nvarchar(255)
+		lineageTag: 023a866c-372b-4557-a491-09b8d0209b14
 		summarizeBy: none
 		sourceColumn: Income_Group
 
@@ -112,7 +126,9 @@ table 'CH_UP DMT_KPI'
 
 	column Product_Description
 		dataType: string
-		lineageTag: 868cdbcc-4304-4a43-8088-e492058469a5
+		isNullable: false
+		sourceProviderType: nvarchar(255)
+		lineageTag: 79179f4f-9275-4e70-9e7a-ea389b3dd961
 		summarizeBy: none
 		sourceColumn: Product_Description
 
@@ -120,51 +136,164 @@ table 'CH_UP DMT_KPI'
 
 	column Product_Category
 		dataType: string
-		lineageTag: 62885c38-d77f-4cee-ba3e-cb10590a3f68
+		isNullable: false
+		sourceProviderType: nvarchar(255)
+		lineageTag: 3e392649-b592-43f3-a463-fe87dc24fc90
 		summarizeBy: none
 		sourceColumn: Product_Category
 
 		annotation SummarizationSetBy = Automatic
 
+	column Actual_CM
+		dataType: double
+		sourceProviderType: decimal(30, 15)
+		lineageTag: be892919-7dfd-4dfe-96c7-3eb6a521354d
+		summarizeBy: sum
+		sourceColumn: Actual_CM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Actual_PM_Not_Used
+		dataType: double
+		sourceProviderType: decimal(30, 15)
+		lineageTag: ebf974ec-8a3b-460a-8dea-bf3565d322a7
+		summarizeBy: sum
+		sourceColumn: Actual_PM_Not_Used
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Actual_YtD
+		dataType: double
+		sourceProviderType: decimal(30, 15)
+		lineageTag: 552a5009-449b-4546-99fc-50094bf367f0
+		summarizeBy: sum
+		sourceColumn: Actual_YtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Actual_PYtD_Not_Used
+		dataType: double
+		sourceProviderType: decimal(30, 15)
+		lineageTag: bb25e6bf-89ae-4eb1-9540-64a6a2e4dc76
+		summarizeBy: sum
+		sourceColumn: Actual_PYtD_Not_Used
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Actual_BYtD_Not_Used
+		dataType: double
+		sourceProviderType: decimal(30, 15)
+		lineageTag: 3399e2ca-3ffa-4a08-916d-acc6c37b72bd
+		summarizeBy: sum
+		sourceColumn: Actual_BYtD_Not_Used
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Plan_YtD
+		dataType: double
+		sourceProviderType: decimal(30, 15)
+		lineageTag: d5f2d529-018c-48f9-ad6a-f3477c9bfe59
+		summarizeBy: sum
+		sourceColumn: Plan_YtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Forecast_YtD
+		dataType: double
+		sourceProviderType: decimal(30, 15)
+		lineageTag: df130ab0-2989-46e3-b4ff-bdfd03cbfa26
+		summarizeBy: sum
+		sourceColumn: Forecast_YtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Valid_From
 		dataType: dateTime
+		isNullable: false
 		formatString: General Date
-		lineageTag: 1e5bb734-6c1d-4a8a-b2b1-17a8785c96fb
+		sourceProviderType: datetime2
+		lineageTag: effca47a-d313-4685-a604-23a6e83fe853
 		summarizeBy: none
 		sourceColumn: Valid_From
-
-		variation Variation
-			isDefault
-			relationship: 64085848-add1-4a0c-84ea-6c06dfb2cdb0
-			defaultHierarchy: LocalDateTable_8911893f-c32d-4b41-9a21-08f635ec3f02.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
 	column Valid_To
 		dataType: dateTime
+		isNullable: false
 		formatString: General Date
-		lineageTag: d90cd3c1-8235-40cb-94ab-e2836ae295c2
+		sourceProviderType: datetime2
+		lineageTag: 6133f15a-3406-4c02-9f47-fd11ac3f3964
 		summarizeBy: none
 		sourceColumn: Valid_To
 
-		variation Variation
-			isDefault
-			relationship: ec1d277e-aa4d-4b02-8131-0382166b7966
-			defaultHierarchy: LocalDateTable_b85aa092-f307-45e5-b591-4fdb4a6b0092.'Date Hierarchy'
+		annotation SummarizationSetBy = Automatic
+
+	column Actual_BFY
+		dataType: double
+		sourceProviderType: decimal(30, 15)
+		lineageTag: 12e455a2-0690-4f98-8144-70937e5ad4b6
+		summarizeBy: sum
+		sourceColumn: Actual_BFY
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Actual_BHY
+		dataType: double
+		sourceProviderType: decimal(30, 15)
+		lineageTag: 33ecc48d-e36b-4225-b945-72baeae6e951
+		summarizeBy: sum
+		sourceColumn: Actual_BHY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Actual_PFY
+		dataType: double
+		sourceProviderType: decimal(30, 15)
+		lineageTag: d3fd1fe2-eecb-447c-8be6-3c052ba0379c
+		summarizeBy: sum
+		sourceColumn: Actual_PFY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Actual_PHY
+		dataType: double
+		sourceProviderType: decimal(30, 15)
+		lineageTag: 94e2826c-fc4a-4572-8de0-c4166e8a83b0
+		summarizeBy: sum
+		sourceColumn: Actual_PHY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column Fiscal_Date
 		dataType: dateTime
 		formatString: Long Date
-		lineageTag: 5a841943-aa34-44a6-bec9-e12bd7c87cde
+		sourceProviderType: date
+		lineageTag: c421865b-e5bb-4270-8363-396810491c90
 		summarizeBy: none
 		sourceColumn: Fiscal_Date
-
-		variation Variation
-			isDefault
-			relationship: 20023e4a-d4e5-49a0-b20b-c4a832830560
-			defaultHierarchy: LocalDateTable_7fc3457b-1e91-48c1-9420-7c5d271eb5a6.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -173,192 +302,55 @@ table 'CH_UP DMT_KPI'
 	column Is_Preliminary
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: fc567f69-cfdd-4f09-b72d-a27333a9d317
+		sourceProviderType: bit
+		lineageTag: 74cf7c3b-5443-4340-9cf8-de1a3332ef43
 		summarizeBy: none
 		sourceColumn: Is_Preliminary
 
 		annotation SummarizationSetBy = Automatic
 
-	column Actual_Cm
+	column Plan_YE
 		dataType: double
-		lineageTag: 8b8de784-10e3-48d6-894a-afbc6fb7d793
+		sourceProviderType: decimal(30, 15)
+		lineageTag: d33f7425-819d-4bde-9b8a-4be01dbea7ff
 		summarizeBy: sum
-		sourceColumn: Actual_Cm
+		sourceColumn: Plan_YE
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column Actual_Pm_Not_Used
+	column Forecast_YE
 		dataType: double
-		lineageTag: 077e1642-99b2-49ec-afee-02a14da2db16
+		sourceProviderType: decimal(30, 15)
+		lineageTag: 0c6deeff-7816-4004-aa52-760c8eaaa461
 		summarizeBy: sum
-		sourceColumn: Actual_Pm_Not_Used
+		sourceColumn: Forecast_YE
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column Actual_Ytd
-		dataType: double
-		lineageTag: e91eb1d4-8063-4cc0-bbfa-c9e16728bf2a
-		summarizeBy: sum
-		sourceColumn: Actual_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Actual_Pytd_Not_Used
-		dataType: double
-		lineageTag: d486179c-652f-446b-bd1c-141303688411
-		summarizeBy: sum
-		sourceColumn: Actual_Pytd_Not_Used
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Actual_Bytd_Not_Used
-		dataType: double
-		lineageTag: 89f141c8-cc1c-4815-b29e-aef3b3d8694d
-		summarizeBy: sum
-		sourceColumn: Actual_Bytd_Not_Used
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Plan_Ytd
-		dataType: double
-		lineageTag: ab9c7628-c8f7-4542-934c-180bd1c6bb6f
-		summarizeBy: sum
-		sourceColumn: Plan_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Forecast_Ytd
-		dataType: double
-		lineageTag: 9b9c6c5b-abd3-487b-8cc7-5e59ae466e00
-		summarizeBy: sum
-		sourceColumn: Forecast_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Actual_Bfy
-		dataType: double
-		lineageTag: e9364d6f-ac9e-4cb1-9e9d-72a1927de41f
-		summarizeBy: sum
-		sourceColumn: Actual_Bfy
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Actual_Bhy
-		dataType: double
-		lineageTag: 3195748f-dc66-471d-9d33-64b6819d4dd4
-		summarizeBy: sum
-		sourceColumn: Actual_Bhy
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Actual_Pfy
-		dataType: double
-		lineageTag: 17632f7c-62ff-4048-8a67-dea3ab38087a
-		summarizeBy: sum
-		sourceColumn: Actual_Pfy
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Actual_Phy
-		dataType: double
-		lineageTag: df328285-cb7b-4029-bb6e-9aadb46e3a76
-		summarizeBy: sum
-		sourceColumn: Actual_Phy
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Plan_Ye
-		dataType: double
-		lineageTag: af531cac-5f32-4901-a5d2-346575b21b73
-		summarizeBy: sum
-		sourceColumn: Plan_Ye
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Forecast_Ye
-		dataType: double
-		lineageTag: 61bb02f1-42ec-4578-b267-98f8a5bf43e3
-		summarizeBy: sum
-		sourceColumn: Forecast_Ye
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Sku_Class
+	column SKU_Class
 		dataType: string
-		lineageTag: 57ac6aea-8cb3-43a0-ab51-a9e3bf3adc1c
+		isNullable: false
+		sourceProviderType: nvarchar(30)
+		lineageTag: 6413ece0-02d2-483a-9051-5902abfd5498
 		summarizeBy: none
-		sourceColumn: Sku_Class
+		sourceColumn: SKU_Class
 
 		annotation SummarizationSetBy = Automatic
 
 	partition 'CH_UP DMT_KPI' = m
-		mode: import
-		source = ```
+		mode: directQuery
+		source =
 				let
-				    Source = Value.NativeQuery(Databricks.Catalogs(hostname, httpPath, [Catalog=Catalogue, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=Catalogue,Kind="Database"]}[Data], 
-				    "SELECT
-				    fiscal_year AS Fiscal_Year,
-				    fiscal_month AS Fiscal_Month,
-				    fiscal_period AS Fiscal_Period,
-				    is_current AS Is_Current,
-				    geographical_location AS Geographical_Location,
-				    region AS Region,
-				    subregion AS Subregion,
-				    impact AS Impact,
-				    income_group AS Income_Group,
-				    product_description AS Product_Description,
-				    product_category AS Product_Category,
-				    actual_cm AS Actual_Cm,
-				    actual_pm_not_used AS Actual_Pm_Not_Used,
-				    actual_ytd AS Actual_Ytd,
-				    actual_pytd_not_used AS Actual_Pytd_Not_Used,
-				    actual_bytd_not_used AS Actual_Bytd_Not_Used,
-				    plan_ytd AS Plan_Ytd,
-				    forecast_ytd AS Forecast_Ytd,
-				    valid_from AS Valid_From,
-				    valid_to AS Valid_To,
-				    actual_bfy AS Actual_Bfy,
-				    actual_bhy AS Actual_Bhy,
-				    actual_pfy AS Actual_Pfy,
-				    actual_phy AS Actual_Phy,
-				    fiscal_date AS Fiscal_Date,
-				    is_preliminary AS Is_Preliminary,
-				    plan_ye AS Plan_Ye,
-				    forecast_ye AS Forecast_Ye,
-				    sku_class AS Sku_Class
-				FROM generaldiscovery_intfc_sustainability_r.sus_skpic_ch_up_dmt_kpi_intfc_view"
-				    , null, [EnableFolding=true])
+				    Source = Sql.Database("sustsqlprod.database.windows.net", "sustsqlproddb"),
+				    CH_UP_DMT_KPI = Source{[Schema="CH_UP",Item="DMT_KPI"]}[Data]
 				in
-				    Source
-				```
-
-	annotation PBI_ResultType = Exception
+				    CH_UP_DMT_KPI
 
 	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
 

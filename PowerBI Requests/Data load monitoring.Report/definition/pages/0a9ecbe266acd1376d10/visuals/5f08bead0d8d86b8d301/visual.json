@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5f08bead0d8d86b8d301",
   "position": {
     "x": 10.24,
@@ -17,28 +17,17 @@
           "projections": [
             {
               "field": {
-                "HierarchyLevel": {
+                "Column": {
                   "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "CORP_GHG DTbl_Scope1&2 (2)"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Fiscal_Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
+                    "SourceRef": {
+                      "Entity": "CORP_GHG DTbl_Scope1&2 (2)"
                     }
                   },
-                  "Level": "Year"
+                  "Property": "Year"
                 }
               },
-              "queryRef": "CORP_GHG DTbl_Scope1&2 (2).Fiscal_Date.Variation.Date Hierarchy.Year",
-              "nativeQueryRef": "Fiscal_Date Year1",
+              "queryRef": "CORP_GHG DTbl_Scope1&2 (2).Year",
+              "nativeQueryRef": "Year",
               "active": true
             }
           ]
@@ -53,29 +42,24 @@
                       "Entity": "CORP_GHG DTbl_Scope1&2 (2)"
                     }
                   },
-                  "Property": "s1"
+                  "Property": "s2_"
                 }
               },
-              "queryRef": "CORP_GHG DTbl_Scope1&2 (2).s1",
-              "nativeQueryRef": "s1"
+              "queryRef": "CORP_GHG DTbl_Scope1&2 (2).s2_",
+              "nativeQueryRef": "s2_"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "CORP_GHG DTbl_Scope1&2 (2)"
-                        }
-                      },
-                      "Property": "_Actual"
+                    "SourceRef": {
+                      "Entity": "CORP_GHG DTbl_Scope1&2 (2)"
                     }
                   },
-                  "Function": 0
+                  "Property": "_Actual2"
                 }
               },
-              "queryRef": "Sum(CORP_GHG DTbl_Scope1&2 (2)._Actual)",
+              "queryRef": "CORP_GHG DTbl_Scope1&2 (2)._Actual2",
               "nativeQueryRef": "Actual",
               "displayName": "Actual"
             },
@@ -96,22 +80,17 @@
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "CORP_GHG DTbl_Scope1&2 (2)"
-                        }
-                      },
-                      "Property": "_Target"
+                    "SourceRef": {
+                      "Entity": "CORP_GHG DTbl_Scope1&2 (2)"
                     }
                   },
-                  "Function": 0
+                  "Property": "_Target2"
                 }
               },
-              "queryRef": "Sum(CORP_GHG DTbl_Scope1&2 (2)._Target)",
-              "nativeQueryRef": "Target",
+              "queryRef": "CORP_GHG DTbl_Scope1&2 (2)._Target2",
+              "nativeQueryRef": "Target1",
               "displayName": "Target"
             }
           ]
@@ -157,7 +136,7 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "CORP_GHG DTbl_Scope1&2"
+                          "Entity": "CORP_GHG DTbl_RenewableElectricity"
                         }
                       },
                       "Property": "Dot Color Target GHG"
@@ -187,7 +166,7 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "CORP_GHG DTbl_Scope1&2"
+                          "Entity": "CORP_GHG DTbl_RenewableElectricity"
                         }
                       },
                       "Property": "Dot Color Target GHG"
@@ -205,7 +184,7 @@
                 }
               }
             ],
-            "metadata": "CORP_GHG DTbl_Scope1&2 (2).s1"
+            "metadata": "CORP_GHG DTbl_Scope1&2 (2).s2_"
           }
         }
       ],
@@ -318,6 +297,69 @@
         },
         {
           "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CORP_GHG DTbl_Scope1&2 (2)._Target2"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CORP_GHG DTbl_Scope1&2 (2)._Actual2"
+          }
+        },
+        {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "fontColor": {
               "solid": {
                 "color": {
@@ -330,13 +372,6 @@
                 }
               }
             },
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
             "alignment": {
               "expr": {
                 "Literal": {
@@ -346,49 +381,7 @@
             }
           },
           "selector": {
-            "metadata": "CORP_GHG DTbl_Scope1&2 (2).s1"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Sum(CORP_GHG DTbl_Scope1&2 (2)._Actual)"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Sum(CORP_GHG DTbl_Scope1&2 (2)._Target)"
+            "metadata": "CORP_GHG DTbl_Scope1&2 (2).s2_"
           }
         }
       ],
@@ -398,7 +391,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "238.24416707910038D"
+                  "Value": "283.5396120281322D"
                 }
               }
             }
@@ -412,13 +405,27 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "325.0895761435354D"
+                  "Value": "123.40302096459152D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "CORP_GHG DTbl_Scope1&2 (2).s1"
+            "metadata": "CORP_GHG DTbl_Scope1&2 (2)._Actual2"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "222.49118320954656D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CORP_GHG DTbl_Scope1&2 (2).s2_"
           }
         }
       ]

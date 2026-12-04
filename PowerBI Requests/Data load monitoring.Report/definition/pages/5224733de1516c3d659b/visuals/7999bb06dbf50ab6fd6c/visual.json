@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "7999bb06dbf50ab6fd6c",
   "position": {
     "x": 1381.3432835820895,
@@ -39,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail"
+                      "Entity": "CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2)"
                     }
                   },
-                  "Property": "sT"
+                  "Property": "sT2"
                 }
               },
-              "queryRef": "CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail.sT",
-              "nativeQueryRef": "sT"
+              "queryRef": "CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2).sT2",
+              "nativeQueryRef": "sT2"
             },
             {
               "field": {
@@ -97,7 +97,7 @@
                           "Entity": "CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2)"
                         }
                       },
-                      "Property": "Dot Color Target QA"
+                      "Property": "Dot2 Color Target"
                     }
                   }
                 }
@@ -112,7 +112,7 @@
                 }
               }
             ],
-            "metadata": "CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail.sT"
+            "metadata": "CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2).sT2"
           }
         }
       ],
@@ -192,39 +192,6 @@
       "columnFormatting": [
         {
           "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            },
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Right'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail.sT"
-          }
-        },
-        {
-          "properties": {
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
@@ -243,6 +210,39 @@
           "selector": {
             "metadata": "Sum(CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2).Target)"
           }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2).sT2"
+          }
         }
       ],
       "columnWidth": [
@@ -251,13 +251,41 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "1020.7790114500204D"
+                  "Value": "201.00109181705545D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail.sT"
+            "metadata": "CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2).Fiscal_Year"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "149.60703825842307D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2).Target)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "967.8010715492779D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2).sT2"
           }
         }
       ]

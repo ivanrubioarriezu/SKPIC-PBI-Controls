@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5496ac6ed4202001de10",
   "position": {
     "x": 1385.8208955223881,
@@ -39,14 +39,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "CH_UP DMT_Target"
+                      "Entity": "CH_UP DMT_Target (2)"
                     }
                   },
-                  "Property": "s ch target"
+                  "Property": "s2 ch target"
                 }
               },
-              "queryRef": "CH_UP DMT_Target.s ch target",
-              "nativeQueryRef": "s ch target"
+              "queryRef": "CH_UP DMT_Target (2).s2 ch target",
+              "nativeQueryRef": "_",
+              "displayName": "_"
             },
             {
               "field": {
@@ -89,10 +90,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "CH_UP DMT_KPI (2)"
+                          "Entity": "CH_UP DMT_Target (2)"
                         }
                       },
-                      "Property": "Dot Color ch QA"
+                      "Property": "Dot2 Color Target ch"
                     }
                   }
                 }
@@ -107,7 +108,7 @@
                 }
               }
             ],
-            "metadata": "CH_UP DMT_Target.s ch target"
+            "metadata": "CH_UP DMT_Target (2).s2 ch target"
           }
         }
       ],
@@ -187,6 +188,34 @@
       "columnFormatting": [
         {
           "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CH_UP DMT_Target (2).Target CH_QA"
+          }
+        },
+        {
+          "properties": {
             "styleHeader": {
               "expr": {
                 "Literal": {
@@ -215,46 +244,11 @@
             }
           },
           "selector": {
-            "metadata": "CH_UP DMT_Target.s ch target"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "CH_UP DMT_Target (2).Target CH_QA"
+            "metadata": "CH_UP DMT_Target (2).s2 ch target"
           }
         }
       ],
       "columnWidth": [
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "1025.3816763171328D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "CH_UP DMT_Target.s ch target"
-          }
-        },
         {
           "properties": {
             "value": {
@@ -267,6 +261,20 @@
           },
           "selector": {
             "metadata": "CH_UP DMT_Target (2).Year"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "1039.816561180493D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CH_UP DMT_Target (2).s2 ch target"
           }
         }
       ]

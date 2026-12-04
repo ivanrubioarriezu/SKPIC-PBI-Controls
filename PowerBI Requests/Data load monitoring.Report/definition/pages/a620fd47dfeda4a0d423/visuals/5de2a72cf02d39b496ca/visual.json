@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5de2a72cf02d39b496ca",
   "position": {
     "x": 0,
@@ -46,8 +46,8 @@
                 }
               },
               "queryRef": "PH_WH DTbl_Target.s ph target",
-              "nativeQueryRef": "s",
-              "displayName": "s"
+              "nativeQueryRef": "_",
+              "displayName": "_"
             },
             {
               "field": {
@@ -66,23 +66,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "PH_WH DTbl_Target"
-                  }
-                },
-                "Property": "s ph target"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
@@ -96,19 +79,6 @@
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {},
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "PH_WH DTbl_Target.Target ph"
           }
         },
         {
@@ -215,22 +185,6 @@
           }
         }
       ],
-      "columnWidth": [
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "1112.6465153669988D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "PH_WH DTbl_Target.s ph target"
-          }
-        }
-      ],
       "columnFormatting": [
         {
           "properties": {
@@ -253,31 +207,10 @@
                 }
               }
             },
-            "styleSubtotals": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleValues": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
             "alignment": {
               "expr": {
                 "Literal": {
                   "Value": "'Right'"
-                }
-              }
-            },
-            "styleTotal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }
@@ -307,6 +240,22 @@
             "metadata": "PH_WH DTbl_Target.Target ph"
           }
         }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "1026.2082650733912D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PH_WH DTbl_Target.s ph target"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -326,135 +275,5 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "parentGroupName": "b313fe8a85e3da6c6410",
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "29f16e8cbdabe682ab03",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "PropertyVariationSource": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "PH_WH DTbl_AllUserAndCYPValues"
-                      }
-                    },
-                    "Name": "Variation",
-                    "Property": "Fiscal_Date"
-                  }
-                },
-                "Hierarchy": "Date Hierarchy"
-              }
-            },
-            "Level": "Year"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "l",
-              "Entity": "LocalDateTable_9d349a18-d6b5-43c9-88a4-98dd79ce11e3",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "l"
-                          }
-                        },
-                        "Property": "Year"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "2025L"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              },
-              "Annotations": {
-                "filterExpressionMetadata": {
-                  "expressions": [
-                    {
-                      "HierarchyLevel": {
-                        "Expression": {
-                          "Hierarchy": {
-                            "Expression": {
-                              "PropertyVariationSource": {
-                                "Expression": {
-                                  "SourceRef": {
-                                    "Entity": "PH_WH DTbl_AllUserAndCYPValues"
-                                  }
-                                },
-                                "Name": "Variation",
-                                "Property": "Fiscal_Date"
-                              }
-                            },
-                            "Hierarchy": "Date Hierarchy"
-                          }
-                        },
-                        "Level": "Year"
-                      }
-                    }
-                  ],
-                  "decomposedIdentities": {
-                    "values": [
-                      [
-                        {
-                          "0": [
-                            {
-                              "Literal": {
-                                "Value": "2025L"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    ],
-                    "columns": [
-                      {
-                        "value": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Entity": "LocalDateTable_9d349a18-d6b5-43c9-88a4-98dd79ce11e3"
-                              }
-                            },
-                            "Property": "Year"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  "valueMap": [
-                    {
-                      "0": "2025"
-                    }
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      }
-    ]
-  }
+  "parentGroupName": "b313fe8a85e3da6c6410"
 }

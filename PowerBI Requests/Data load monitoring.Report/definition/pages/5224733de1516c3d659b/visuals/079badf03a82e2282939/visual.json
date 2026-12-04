@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "079badf03a82e2282939",
   "position": {
-    "x": 1383.5820895522388,
-    "y": 373.8805970149254,
+    "x": 1382.8715365239295,
+    "y": 371.78841309823679,
     "z": 8000,
-    "height": 687.31343283582089,
-    "width": 1397.0149253731345,
+    "height": 689.168765743073,
+    "width": 1398.7405541561714,
     "tabOrder": 8000
   },
   "visual": {
@@ -24,11 +24,11 @@
                         "PropertyVariationSource": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "CS_SHF DMTbl_SHF (2)"
+                              "Entity": "Calendar"
                             }
                           },
                           "Name": "Variation",
-                          "Property": "Fiscal_Date"
+                          "Property": "Date"
                         }
                       },
                       "Hierarchy": "Date Hierarchy"
@@ -37,8 +37,8 @@
                   "Level": "Year"
                 }
               },
-              "queryRef": "CS_SHF DMTbl_SHF (2).Fiscal_Date.Variation.Date Hierarchy.Year",
-              "nativeQueryRef": "Fiscal_Date Year1",
+              "queryRef": "Calendar.Date.Variation.Date Hierarchy.Year",
+              "nativeQueryRef": "Date Year",
               "active": true
             },
             {
@@ -50,11 +50,11 @@
                         "PropertyVariationSource": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "CS_SHF DMTbl_SHF (2)"
+                              "Entity": "Calendar"
                             }
                           },
                           "Name": "Variation",
-                          "Property": "Fiscal_Date"
+                          "Property": "Date"
                         }
                       },
                       "Hierarchy": "Date Hierarchy"
@@ -63,8 +63,8 @@
                   "Level": "Month"
                 }
               },
-              "queryRef": "CS_SHF DMTbl_SHF (2).Fiscal_Date.Variation.Date Hierarchy.Month",
-              "nativeQueryRef": "Fiscal_Date Month1",
+              "queryRef": "Calendar.Date.Variation.Date Hierarchy.Month",
+              "nativeQueryRef": "Date Month",
               "active": true
             }
           ]
@@ -79,11 +79,11 @@
                       "Entity": "CS_SHF DMTbl_SHF (2)"
                     }
                   },
-                  "Property": "s2"
+                  "Property": "s2ACT"
                 }
               },
-              "queryRef": "CS_SHF DMTbl_SHF (2).s2",
-              "nativeQueryRef": "s2"
+              "queryRef": "CS_SHF DMTbl_SHF (2).s2ACT",
+              "nativeQueryRef": "s2ACT"
             },
             {
               "field": {
@@ -113,11 +113,11 @@
                       "Entity": "CS_SHF DMTbl_SHF (2)"
                     }
                   },
-                  "Property": "s2"
+                  "Property": "s2BU"
                 }
               },
-              "queryRef": "CS_SHF DMTbl_SHF (2).s2",
-              "nativeQueryRef": "s2"
+              "queryRef": "CS_SHF DMTbl_SHF (2).s2BU",
+              "nativeQueryRef": "s2BU"
             },
             {
               "field": {
@@ -147,11 +147,11 @@
                       "Entity": "CS_SHF DMTbl_SHF (2)"
                     }
                   },
-                  "Property": "s2"
+                  "Property": "s21"
                 }
               },
-              "queryRef": "CS_SHF DMTbl_SHF (2).s2",
-              "nativeQueryRef": "s2"
+              "queryRef": "CS_SHF DMTbl_SHF (2).s21",
+              "nativeQueryRef": "s21"
             },
             {
               "field": {
@@ -163,14 +163,14 @@
                           "Entity": "CS_SHF DMTbl_SHF (2)"
                         }
                       },
-                      "Property": "Farmer_Fc1"
+                      "Property": "Farmer_FC1"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(CS_SHF DMTbl_SHF (2).Farmer_Fc1)",
-              "nativeQueryRef": "FC1 YTD",
+              "queryRef": "Sum(CS_SHF DMTbl_SHF (2).Farmer_FC1)",
+              "nativeQueryRef": "FC1 YTD1",
               "displayName": "FC1 YTD"
             },
             {
@@ -181,11 +181,11 @@
                       "Entity": "CS_SHF DMTbl_SHF (2)"
                     }
                   },
-                  "Property": "s2"
+                  "Property": "s22"
                 }
               },
-              "queryRef": "CS_SHF DMTbl_SHF (2).s2",
-              "nativeQueryRef": "s2"
+              "queryRef": "CS_SHF DMTbl_SHF (2).s22",
+              "nativeQueryRef": "s22"
             },
             {
               "field": {
@@ -197,14 +197,14 @@
                           "Entity": "CS_SHF DMTbl_SHF (2)"
                         }
                       },
-                      "Property": "Farmer_Fc2"
+                      "Property": "Farmer_FC2"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(CS_SHF DMTbl_SHF (2).Farmer_Fc2)",
-              "nativeQueryRef": "FC2 YTD1",
+              "queryRef": "Sum(CS_SHF DMTbl_SHF (2).Farmer_FC2)",
+              "nativeQueryRef": "FC2 YTD",
               "displayName": "FC2 YTD"
             },
             {
@@ -215,11 +215,11 @@
                       "Entity": "CS_SHF DMTbl_SHF (2)"
                     }
                   },
-                  "Property": "s2"
+                  "Property": "s23"
                 }
               },
-              "queryRef": "CS_SHF DMTbl_SHF (2).s2",
-              "nativeQueryRef": "s2"
+              "queryRef": "CS_SHF DMTbl_SHF (2).s23",
+              "nativeQueryRef": "s23"
             },
             {
               "field": {
@@ -231,70 +231,18 @@
                           "Entity": "CS_SHF DMTbl_SHF (2)"
                         }
                       },
-                      "Property": "Farmer_Fc3"
+                      "Property": "Farmer_FC3"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(CS_SHF DMTbl_SHF (2).Farmer_Fc3)",
-              "nativeQueryRef": "FC3 YTD",
+              "queryRef": "Sum(CS_SHF DMTbl_SHF (2).Farmer_FC3)",
+              "nativeQueryRef": "FC3 YTD1",
               "displayName": "FC3 YTD"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "HierarchyLevel": {
-                "Expression": {
-                  "Hierarchy": {
-                    "Expression": {
-                      "PropertyVariationSource": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "CS_SHF DMTbl_SHF (2)"
-                          }
-                        },
-                        "Name": "Variation",
-                        "Property": "Fiscal_Date"
-                      }
-                    },
-                    "Hierarchy": "Date Hierarchy"
-                  }
-                },
-                "Level": "Year"
-              }
-            },
-            "direction": "Ascending"
-          },
-          {
-            "field": {
-              "HierarchyLevel": {
-                "Expression": {
-                  "Hierarchy": {
-                    "Expression": {
-                      "PropertyVariationSource": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "CS_SHF DMTbl_SHF (2)"
-                          }
-                        },
-                        "Name": "Variation",
-                        "Property": "Fiscal_Date"
-                      }
-                    },
-                    "Hierarchy": "Date Hierarchy"
-                  }
-                },
-                "Level": "Month"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "expansionStates": [
@@ -305,7 +253,7 @@
         "levels": [
           {
             "queryRefs": [
-              "CS_SHF DMTbl_SHF (2).Fiscal_Date.Variation.Date Hierarchy.Year"
+              "Calendar.Date.Variation.Date Hierarchy.Year"
             ],
             "isCollapsed": true,
             "identityKeys": [
@@ -313,7 +261,7 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "LocalDateTable_ed3fe2ce-3a21-49c2-90a7-6c3e856a306d"
+                      "Entity": "LocalDateTable_2f33a4fb-bdd5-4c87-923e-3592696c2917"
                     }
                   },
                   "Property": "Year"
@@ -324,7 +272,7 @@
           },
           {
             "queryRefs": [
-              "CS_SHF DMTbl_SHF (2).Fiscal_Date.Variation.Date Hierarchy.Month"
+              "Calendar.Date.Variation.Date Hierarchy.Month"
             ],
             "isCollapsed": true,
             "isPinned": true
@@ -332,16 +280,6 @@
         ],
         "root": {
           "children": [
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "2025L"
-                  }
-                }
-              ],
-              "isToggled": true
-            },
             {
               "identityValues": [
                 {
@@ -388,7 +326,7 @@
                           "Entity": "CS_SHF DMTbl_SHF (2)"
                         }
                       },
-                      "Property": "Dot Color QA"
+                      "Property": "CSSHF2 Dot Color"
                     }
                   }
                 }
@@ -403,7 +341,127 @@
                 }
               }
             ],
-            "metadata": "CS_SHF DMTbl_SHF (2).s2"
+            "metadata": "CS_SHF DMTbl_SHF (2).s2ACT"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CS_SHF DMTbl_SHF (2)"
+                        }
+                      },
+                      "Property": "CSSHF2 Dot Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "CS_SHF DMTbl_SHF (2).s2BU"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CS_SHF DMTbl_SHF (2)"
+                        }
+                      },
+                      "Property": "CSSHF2 Dot Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "CS_SHF DMTbl_SHF (2).s21"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CS_SHF DMTbl_SHF (2)"
+                        }
+                      },
+                      "Property": "CSSHF2 Dot Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "CS_SHF DMTbl_SHF (2).s22"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CS_SHF DMTbl_SHF (2)"
+                        }
+                      },
+                      "Property": "CSSHF2 Dot Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "CS_SHF DMTbl_SHF (2).s23"
           }
         }
       ],
@@ -563,65 +621,68 @@
         },
         {
           "properties": {
-            "labelDisplayUnits": {
+            "styleHeader": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000D"
+                  "Value": "true"
                 }
               }
             },
-            "labelPrecision": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "1L"
+                  "Value": "'Right'"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Sum(CS_SHF DMTbl_SHF (2).Farmer_Fc1)"
+            "metadata": "CS_SHF DMTbl_SHF (2).s2ACT"
           }
         },
         {
           "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
                 }
               }
             },
-            "labelPrecision": {
+            "styleHeader": {
               "expr": {
                 "Literal": {
-                  "Value": "1L"
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Sum(CS_SHF DMTbl_SHF (2).Farmer_Fc2)"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Sum(CS_SHF DMTbl_SHF (2).Farmer_Fc3)"
+            "metadata": "CS_SHF DMTbl_SHF (2).s2BU"
           }
         },
         {
@@ -654,7 +715,73 @@
             }
           },
           "selector": {
-            "metadata": "CS_SHF DMTbl_SHF (2).s2"
+            "metadata": "CS_SHF DMTbl_SHF (2).s21"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CS_SHF DMTbl_SHF (2).s22"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CS_SHF DMTbl_SHF (2).s23"
           }
         }
       ],
@@ -664,13 +791,55 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "70.81286980478177D"
+                  "Value": "152.06801459916167D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "CS_SHF DMTbl_SHF (2).s2"
+            "metadata": "Sum(CS_SHF DMTbl_SHF (2).Farmer_Budget)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "157.67005307144044D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(CS_SHF DMTbl_SHF (2).Farmer_FC1)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "150.8690371500083D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(CS_SHF DMTbl_SHF (2).Farmer_FC2)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "166.7380743000166D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(CS_SHF DMTbl_SHF (2).Farmer_FC3)"
           }
         }
       ]

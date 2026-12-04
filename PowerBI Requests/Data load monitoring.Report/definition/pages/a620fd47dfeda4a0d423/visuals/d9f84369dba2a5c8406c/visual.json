@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d9f84369dba2a5c8406c",
   "position": {
     "x": 1.0160905607955653,
@@ -46,7 +46,7 @@
                 }
               },
               "queryRef": "PH_WH DTbl_Target (2).s ph 2",
-              "nativeQueryRef": "s ph 2"
+              "nativeQueryRef": "s ph 21"
             },
             {
               "field": {
@@ -312,135 +312,5 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "parentGroupName": "999ef9ea793ab86cb61a",
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "29f16e8cbdabe682ab03",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "PropertyVariationSource": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "PH_WH DTbl_AllUserAndCYPValues"
-                      }
-                    },
-                    "Name": "Variation",
-                    "Property": "Fiscal_Date"
-                  }
-                },
-                "Hierarchy": "Date Hierarchy"
-              }
-            },
-            "Level": "Year"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "l",
-              "Entity": "LocalDateTable_9d349a18-d6b5-43c9-88a4-98dd79ce11e3",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "l"
-                          }
-                        },
-                        "Property": "Year"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "2025L"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              },
-              "Annotations": {
-                "filterExpressionMetadata": {
-                  "expressions": [
-                    {
-                      "HierarchyLevel": {
-                        "Expression": {
-                          "Hierarchy": {
-                            "Expression": {
-                              "PropertyVariationSource": {
-                                "Expression": {
-                                  "SourceRef": {
-                                    "Entity": "PH_WH DTbl_AllUserAndCYPValues"
-                                  }
-                                },
-                                "Name": "Variation",
-                                "Property": "Fiscal_Date"
-                              }
-                            },
-                            "Hierarchy": "Date Hierarchy"
-                          }
-                        },
-                        "Level": "Year"
-                      }
-                    }
-                  ],
-                  "decomposedIdentities": {
-                    "values": [
-                      [
-                        {
-                          "0": [
-                            {
-                              "Literal": {
-                                "Value": "2025L"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    ],
-                    "columns": [
-                      {
-                        "value": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Entity": "LocalDateTable_9d349a18-d6b5-43c9-88a4-98dd79ce11e3"
-                              }
-                            },
-                            "Property": "Year"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  "valueMap": [
-                    {
-                      "0": "2025"
-                    }
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      }
-    ]
-  }
+  "parentGroupName": "999ef9ea793ab86cb61a"
 }

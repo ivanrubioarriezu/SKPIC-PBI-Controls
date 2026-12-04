@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "74e75f7105d3b3430e39",
   "position": {
     "x": 2.1939865689866282,
@@ -46,7 +46,7 @@
                 }
               },
               "queryRef": "CH_UP DMT_Target.s ch target",
-              "nativeQueryRef": "s ch target"
+              "nativeQueryRef": "s ch target1"
             },
             {
               "field": {
@@ -260,13 +260,27 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "1032.4048221087498D"
+                  "Value": "1016.5418081512482D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "CH_UP DMT_Target.s ch target"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "129.03522481383504D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CH_UP DMT_Target.CH target"
           }
         }
       ]

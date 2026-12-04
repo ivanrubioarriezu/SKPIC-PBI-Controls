@@ -1,36 +1,5 @@
 table 'PH_WH DTbl_Target'
-	lineageTag: c89b0bfc-5168-4b01-88a0-bc736fd0d92a
-
-	measure 's ph target' = ```
-			
-			VAR anyValue =
-			    
-			        SUM('PH_WH DTbl_Target'[Target])
-			        
-			        
-			    
-			RETURN
-			    IF ( ISBLANK(anyValue), BLANK(), "●" )
-			```
-		lineageTag: 213e3b3d-d402-4ada-876a-22e3f47b720b
-
-	measure 'Dot Color Target ph' = ```
-			
-			VAR anyValue =
-			     (
-			        SUM('PH_WH DTbl_Target'[Target])
-			       
-			    )
-			VAR prelim =
-			    SELECTEDVALUE ('PH_WH DTbl_Target'[Is_Preliminary] )
-			RETURN
-			    IF (
-			        ISBLANK ( anyValue ),
-			        BLANK(),
-			        IF ( prelim = TRUE(), "#D9D9D9", "#00AEEF" )
-			    )
-			```
-		lineageTag: ef6dff5a-80ff-4ab0-ad7e-69e6bd3e5a2f
+	lineageTag: ae7743ef-a1af-4103-849a-9989fa00d04a
 
 	measure 'Target ph' =
 			
@@ -48,14 +17,47 @@ table 'PH_WH DTbl_Target'
 			
 			RETURN
 			    COALESCE(FinalTarget, PreliminaryTarget)
-		lineageTag: d9798c39-ee37-4d2e-a6aa-8719bc5fdb5a
+		lineageTag: f2db7b67-537d-476e-a086-083588d35d73
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 's ph target' = ```
+			
+			VAR anyValue =
+			    
+			        SUM('PH_WH DTbl_Target'[Target])
+			        
+			        
+			    
+			RETURN
+			    IF ( ISBLANK(anyValue), BLANK(), "●" )
+			```
+		lineageTag: e7f59b72-6e50-47a2-b620-66ae1217655e
+
+	measure 'Dot Color Target ph' = ```
+			
+			VAR anyValue =
+			     (
+			        SUM('PH_WH DTbl_Target'[Target])
+			       
+			    )
+			VAR prelim =
+			    SELECTEDVALUE ('PH_WH DTbl_Target'[Is_Preliminary] )
+			RETURN
+			    IF (
+			        ISBLANK ( anyValue ),
+			        BLANK(),
+			        IF ( prelim = TRUE(), "#D9D9D9", "#00AEEF" )
+			    )
+			```
+		lineageTag: 9a67d00e-49fc-4c10-9354-218a6e33417a
+
 	column Year
 		dataType: int64
+		isNullable: false
 		formatString: 0
-		lineageTag: 79191afd-635c-4cb9-b0d5-f22ba2d74680
+		sourceProviderType: smallint
+		lineageTag: c9f96787-51a0-4ab5-b238-8994d7e919c9
 		summarizeBy: sum
 		sourceColumn: Year
 
@@ -63,7 +65,9 @@ table 'PH_WH DTbl_Target'
 
 	column Target
 		dataType: double
-		lineageTag: eb93c908-0db6-4afc-8e6d-9bef11095b16
+		isNullable: false
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 60a1563f-75f6-445b-a6c6-78940f446731
 		summarizeBy: sum
 		sourceColumn: Target
 
@@ -71,10 +75,34 @@ table 'PH_WH DTbl_Target'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column User_YtD
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: 5070fe27-5785-4ff5-af7b-212eda4d7dff
+		summarizeBy: sum
+		sourceColumn: User_YtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CYP_YtD
+		dataType: double
+		sourceProviderType: decimal(20, 5)
+		lineageTag: a18a4a96-f2f8-481b-92eb-94b6b2e0c12f
+		summarizeBy: sum
+		sourceColumn: CYP_YtD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Is_Preliminary
 		dataType: boolean
+		isNullable: false
 		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 028251df-ca8f-424d-aef8-aa6c1dcd7e8f
+		sourceProviderType: bit
+		lineageTag: 7d8cc974-4bc5-4c3c-9412-2ba03e1e3cc4
 		summarizeBy: none
 		sourceColumn: Is_Preliminary
 
@@ -82,72 +110,36 @@ table 'PH_WH DTbl_Target'
 
 	column Valid_From
 		dataType: dateTime
+		isNullable: false
 		formatString: General Date
-		lineageTag: 016369a9-e42c-4ab4-bf20-a5da32bfaf49
+		sourceProviderType: datetime2
+		lineageTag: 6aaa84e4-dcee-477d-b243-2542580cad13
 		summarizeBy: none
 		sourceColumn: Valid_From
-
-		variation Variation
-			isDefault
-			relationship: 2f621672-d6a2-4577-ad7e-37dd939bb683
-			defaultHierarchy: LocalDateTable_8129e5fa-2df1-4573-a7a1-fed54b8d2cf9.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
 	column Valid_To
 		dataType: dateTime
+		isNullable: false
 		formatString: General Date
-		lineageTag: c9f37d22-eaf7-4699-91af-5af21eeb3795
+		sourceProviderType: datetime2
+		lineageTag: 67acd2ea-2178-4506-84ac-76bb9ab692a6
 		summarizeBy: none
 		sourceColumn: Valid_To
 
-		variation Variation
-			isDefault
-			relationship: 5cd52916-8163-4be1-a7d2-b070c7d9d446
-			defaultHierarchy: LocalDateTable_52b5610b-360b-4e19-9962-2acbb698471b.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
-
-	column User_Ytd
-		dataType: double
-		lineageTag: 8b520e26-b7b7-4f34-b834-293c1774c437
-		summarizeBy: sum
-		sourceColumn: User_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Cyp_Ytd
-		dataType: double
-		lineageTag: df63f779-b65e-430f-943f-f5ff61c21ca9
-		summarizeBy: sum
-		sourceColumn: Cyp_Ytd
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition 'PH_WH DTbl_Target' = m
-		mode: import
-		source = ```
+		mode: directQuery
+		source =
 				let
-				    Source = Value.NativeQuery(Databricks.Catalogs(hostname, httpPath, [Catalog=Catalogue, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=Catalogue,Kind="Database"]}[Data], 
-				    "SELECT
-				    year AS Year,
-				    target AS Target,
-				    user_ytd AS User_Ytd,
-				    cyp_ytd AS Cyp_Ytd,
-				    is_preliminary AS Is_Preliminary,
-				    valid_from AS Valid_From,
-				    valid_to AS Valid_To
-				FROM generaldiscovery_intfc_sustainability_r.sus_skpic_ph_wh_dmt_target_intfc_view"
-				    , null, [EnableFolding=true])
+				    Source = Sql.Database("sustsqlprod.database.windows.net", "sustsqlproddb"),
+				    PH_WH_DTbl_Target = Source{[Schema="PH_WH",Item="DTbl_Target"]}[Data]
 				in
-				    Source
-				```
-
-	annotation PBI_ResultType = Exception
+				    PH_WH_DTbl_Target
 
 	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
 

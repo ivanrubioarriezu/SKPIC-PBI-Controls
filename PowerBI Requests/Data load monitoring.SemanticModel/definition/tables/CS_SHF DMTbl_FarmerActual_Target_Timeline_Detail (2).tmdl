@@ -1,7 +1,19 @@
 table 'CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2)'
-	lineageTag: 326c9be4-4d50-429d-8772-e8f6a55845c7
+	lineageTag: 30d5488c-602f-4674-a476-929de88549e0
 
-	measure 'Dot Color Target QA' = ```
+	measure sT2 = ```
+			
+			VAR anyValue =
+			    
+			        SUM('CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2)'[Target])
+			        
+			
+			RETURN
+			    IF ( ISBLANK(anyValue), BLANK(), "●" )
+			```
+		lineageTag: d680548d-03b2-48a4-a99b-e15da2fc6b4e
+
+	measure 'Dot2 Color Target' = ```
 			
 			VAR anyValue =
 			     (
@@ -17,12 +29,14 @@ table 'CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2)'
 			        IF ( prelim = TRUE(), "#D9D9D9", "#00AEEF" )
 			    )
 			```
-		lineageTag: 5894d020-77f2-454b-bea3-0d5c7d6ee0d5
+		lineageTag: 13851f9a-89c8-453d-8556-91767dbd595b
 
 	column Fiscal_Year
 		dataType: int64
+		isNullable: false
 		formatString: 0
-		lineageTag: 24ddca83-9c49-4ade-9555-6813868fb2ca
+		sourceProviderType: smallint
+		lineageTag: 350255dd-b697-4189-a988-2f7f51af8293
 		summarizeBy: sum
 		sourceColumn: Fiscal_Year
 
@@ -30,7 +44,8 @@ table 'CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2)'
 
 	column Target
 		dataType: double
-		lineageTag: 789555a1-0c58-4b97-91f7-5a37a64ced0c
+		sourceProviderType: decimal(30, 15)
+		lineageTag: f318e84a-6da8-439d-9373-f2852ea18147
 		summarizeBy: sum
 		sourceColumn: Target
 
@@ -40,7 +55,8 @@ table 'CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2)'
 
 	column Farmer_Actual
 		dataType: double
-		lineageTag: 808048ce-5f4d-42f6-a95d-92c3950b2641
+		sourceProviderType: decimal(30, 15)
+		lineageTag: b6e196a1-08cf-43a5-9dbc-5c4ecfdf3dd4
 		summarizeBy: sum
 		sourceColumn: Farmer_Actual
 
@@ -50,60 +66,43 @@ table 'CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2)'
 
 	column Valid_From
 		dataType: dateTime
+		isNullable: false
 		formatString: General Date
-		lineageTag: 3d30d82a-cf5f-46a5-9ecc-a22fcc10ff9b
+		sourceProviderType: datetime2
+		lineageTag: f8d39ecf-1563-4a0d-aa08-409e1caf821f
 		summarizeBy: none
 		sourceColumn: Valid_From
-
-		variation Variation
-			isDefault
-			relationship: d13898de-1430-46a1-9c3e-4cf015a08f82
-			defaultHierarchy: LocalDateTable_1649937c-262f-4ef8-991d-c415c666dffd.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
 	column Valid_To
 		dataType: dateTime
+		isNullable: false
 		formatString: General Date
-		lineageTag: 91946c5f-95dc-4a1e-bf39-6ba12d95893c
+		sourceProviderType: datetime2
+		lineageTag: 566968f4-5af6-40b4-9a7a-8a3eaa9b1685
 		summarizeBy: none
 		sourceColumn: Valid_To
-
-		variation Variation
-			isDefault
-			relationship: 70b1e3dd-63c3-48ce-b787-cab8240afa2a
-			defaultHierarchy: LocalDateTable_6ae33d6a-e948-4504-aed1-94884622c964.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
 	column Is_Preliminary
 		dataType: boolean
+		isNullable: false
 		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 86a5d6f2-de08-4336-a4b7-34e682e21f01
+		sourceProviderType: bit
+		lineageTag: 77aac8a3-8ead-454c-800a-ad67d059b789
 		summarizeBy: none
 		sourceColumn: Is_Preliminary
 
 		annotation SummarizationSetBy = Automatic
 
 	partition 'CS_SHF DMTbl_FarmerActual_Target_Timeline_Detail (2)' = m
-		mode: import
-		source = ```
+		mode: directQuery
+		source =
 				let
-				    Source = Value.NativeQuery(Databricks.Catalogs(hostnameQAS, httpPathQAS, [Catalog=CatalogueQAS, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=CatalogueQAS,Kind="Database"]}[Data], 
-				    "SELECT
-				    fiscal_year AS Fiscal_Year,
-				    target AS Target,
-				    farmer_actual AS Farmer_Actual,
-				    valid_from AS Valid_From,
-				    valid_to AS Valid_To,
-				    is_preliminary AS Is_Preliminary
-				FROM generaldiscovery_intfc_sustainability_r.sus_skpic_cs_shf_dmt_shf_target_timeline_intfc_view"
-				    , null, [EnableFolding=true])
+				    Source = Sql.Database("sustsqlqa.database.windows.net", "sustsqlqadb"),
+				    CS_SHF_DMTbl_FarmerActual_Target_Timeline_Detail = Source{[Schema="CS_SHF",Item="DMTbl_FarmerActual_Target_Timeline_Detail"]}[Data]
 				in
-				    Source
-				```
-
-	annotation PBI_NavigationStepName = Navigation
-
-	annotation PBI_ResultType = Exception
+				    CS_SHF_DMTbl_FarmerActual_Target_Timeline_Detail
 

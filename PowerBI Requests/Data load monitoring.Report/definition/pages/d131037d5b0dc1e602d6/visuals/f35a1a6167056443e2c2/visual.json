@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f35a1a6167056443e2c2",
   "position": {
-    "x": 13.888888888888889,
-    "y": 86.111111111111114,
+    "x": 12.954300107952498,
+    "y": 87.22562072688018,
     "z": 24000,
-    "height": 83.333333333333343,
-    "width": 288.88888888888891,
+    "height": 83.879093198992436,
+    "width": 238.0352644836272,
     "tabOrder": 4000
   },
   "visual": {
@@ -17,28 +17,17 @@
           "projections": [
             {
               "field": {
-                "HierarchyLevel": {
+                "Column": {
                   "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "CH_UP DMT_KPI"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Fiscal_Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
+                    "SourceRef": {
+                      "Entity": "CH_UP DMT_KPI"
                     }
                   },
-                  "Level": "Year"
+                  "Property": "Fiscal_Year"
                 }
               },
-              "queryRef": "CH_UP DMT_KPI.Fiscal_Date.Variation.Date Hierarchy.Year",
-              "nativeQueryRef": "Fiscal_Date Year",
+              "queryRef": "CH_UP DMT_KPI.Fiscal_Year",
+              "nativeQueryRef": "Fiscal_Year",
               "active": true
             }
           ]
@@ -48,24 +37,13 @@
         "sort": [
           {
             "field": {
-              "HierarchyLevel": {
+              "Column": {
                 "Expression": {
-                  "Hierarchy": {
-                    "Expression": {
-                      "PropertyVariationSource": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "CH_UP DMT_KPI"
-                          }
-                        },
-                        "Name": "Variation",
-                        "Property": "Fiscal_Date"
-                      }
-                    },
-                    "Hierarchy": "Date Hierarchy"
+                  "SourceRef": {
+                    "Entity": "CH_UP DMT_KPI"
                   }
                 },
-                "Level": "Year"
+                "Property": "Fiscal_Year"
               }
             },
             "direction": "Descending"
@@ -108,8 +86,8 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "l",
-                    "Entity": "LocalDateTable_7fc3457b-1e91-48c1-9420-7c5d271eb5a6",
+                    "Name": "c",
+                    "Entity": "CH_UP DMT_KPI",
                     "Type": 0
                   }
                 ],
@@ -122,10 +100,10 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Source": "l"
+                                  "Source": "c"
                                 }
                               },
-                              "Property": "Year"
+                              "Property": "Fiscal_Year"
                             }
                           }
                         ],
@@ -137,67 +115,6 @@
                               }
                             }
                           ]
-                        ]
-                      }
-                    },
-                    "Annotations": {
-                      "filterExpressionMetadata": {
-                        "expressions": [
-                          {
-                            "HierarchyLevel": {
-                              "Expression": {
-                                "Hierarchy": {
-                                  "Expression": {
-                                    "PropertyVariationSource": {
-                                      "Expression": {
-                                        "SourceRef": {
-                                          "Entity": "CH_UP DMT_KPI"
-                                        }
-                                      },
-                                      "Name": "Variation",
-                                      "Property": "Fiscal_Date"
-                                    }
-                                  },
-                                  "Hierarchy": "Date Hierarchy"
-                                }
-                              },
-                              "Level": "Year"
-                            }
-                          }
-                        ],
-                        "decomposedIdentities": {
-                          "values": [
-                            [
-                              {
-                                "0": [
-                                  {
-                                    "Literal": {
-                                      "Value": "2026L"
-                                    }
-                                  }
-                                ]
-                              }
-                            ]
-                          ],
-                          "columns": [
-                            {
-                              "value": {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "LocalDateTable_7fc3457b-1e91-48c1-9420-7c5d271eb5a6"
-                                    }
-                                  },
-                                  "Property": "Year"
-                                }
-                              }
-                            }
-                          ]
-                        },
-                        "valueMap": [
-                          {
-                            "0": "2026"
-                          }
                         ]
                       }
                     }

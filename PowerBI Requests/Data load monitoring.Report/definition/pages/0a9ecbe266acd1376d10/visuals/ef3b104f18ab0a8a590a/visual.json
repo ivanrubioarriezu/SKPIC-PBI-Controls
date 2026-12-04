@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ef3b104f18ab0a8a590a",
   "position": {
     "x": 1869,
@@ -17,28 +17,17 @@
           "projections": [
             {
               "field": {
-                "HierarchyLevel": {
+                "Column": {
                   "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "CORP_GHG DTbl_RenewableElectricity (2)"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Fiscal_Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
+                    "SourceRef": {
+                      "Entity": "CORP_GHG DTbl_RenewableElectricity (2)"
                     }
                   },
-                  "Level": "Year"
+                  "Property": "Year"
                 }
               },
-              "queryRef": "CORP_GHG DTbl_RenewableElectricity (2).Fiscal_Date.Variation.Date Hierarchy.Year",
-              "nativeQueryRef": "Fiscal_Date Year1",
+              "queryRef": "CORP_GHG DTbl_RenewableElectricity (2).Year",
+              "nativeQueryRef": "Sum of Year",
               "active": true
             }
           ]
@@ -109,7 +98,7 @@
                           "Entity": "CORP_GHG DTbl_RenewableElectricity"
                         }
                       },
-                      "Property": "Dot Color Target GHG ren"
+                      "Property": "Dot Color Target GHG"
                     }
                   }
                 }

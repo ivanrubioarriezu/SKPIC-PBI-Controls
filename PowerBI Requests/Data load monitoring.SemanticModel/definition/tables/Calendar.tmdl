@@ -1,0 +1,117 @@
+table Calendar
+	lineageTag: 5209474e-6bfb-4c46-b88a-6b780f3560a2
+
+	column Date
+		formatString: General Date
+		lineageTag: 0bef94a5-a270-42e9-9d88-2779742100fb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: cc76eb48-8475-4448-a6b0-a65b776a4df2
+			defaultHierarchy: LocalDateTable_2f33a4fb-bdd5-4c87-923e-3592696c2917.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 14f86bfb-a28a-4d57-bedb-da48c57e9bfc
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: a41eb0ec-aded-43f4-b299-b103f0ce2b37
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: b1c75535-8223-48a1-9c12-ed8ae8db048c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 51677aa6-377b-4763-9a64-4d8a37f1c753
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Short'
+		lineageTag: acb8adce-c105-463a-935a-c53badb1226d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Short]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		lineageTag: b0f7352f-5351-4f5d-bd68-30cdc6638d2b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		formatString: 0
+		lineageTag: 1b494d0b-8b81-4fbb-a4d2-9b6e78042d3f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Week]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		formatString: 0
+		lineageTag: 880402cf-c345-4e6c-b784-d75642b3a1b6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Day]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		lineageTag: 4724ec24-a63f-4546-ad15-3b2fc860fbed
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				VAR MinDate =
+				    DATE(2019,1,1)
+				VAR MaxDate =
+				    DATE(2030,12,31)
+				RETURN
+				ADDCOLUMNS(
+				    CALENDAR(MinDate, MaxDate),
+				    "Year", YEAR([Date]),
+				    "Quarter", "Q" & QUARTER([Date]),
+				    "Month Number", MONTH([Date]),
+				    "Month", FORMAT([Date], "MMMM"),
+				    "Month Short", FORMAT([Date], "MMM"),
+				    "Year Month", FORMAT([Date], "YYYY-MM"),
+				    "Week", WEEKNUM([Date], 2),
+				    "Day", DAY([Date]),
+				    "Day Name", FORMAT([Date], "dddd")
+				)
+
+	annotation PBI_Id = f042432499cf4a5fa76fa354cd8a6d46
+

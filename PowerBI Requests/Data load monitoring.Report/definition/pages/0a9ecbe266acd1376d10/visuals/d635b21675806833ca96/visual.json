@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d635b21675806833ca96",
   "position": {
     "x": 943.12477611940335,
@@ -42,30 +42,25 @@
                       "Entity": "CORP_GHG DTbl_Scope3"
                     }
                   },
-                  "Property": "s ghg actual scp3"
+                  "Property": "s ghg3 actual"
                 }
               },
-              "queryRef": "CORP_GHG DTbl_Scope3.s ghg actual scp3",
-              "nativeQueryRef": "s",
-              "displayName": "s"
+              "queryRef": "CORP_GHG DTbl_Scope3.s ghg3 actual",
+              "nativeQueryRef": "_",
+              "displayName": "_"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "CORP_GHG DTbl_Scope3"
-                        }
-                      },
-                      "Property": "_Actual"
+                    "SourceRef": {
+                      "Entity": "CORP_GHG DTbl_Scope3"
                     }
                   },
-                  "Function": 0
+                  "Property": "_Actual3"
                 }
               },
-              "queryRef": "Sum(CORP_GHG DTbl_Scope3._Actual)",
+              "queryRef": "CORP_GHG DTbl_Scope3._Actual3",
               "nativeQueryRef": "Actual",
               "displayName": "Actual"
             },
@@ -77,31 +72,26 @@
                       "Entity": "CORP_GHG DTbl_Scope3"
                     }
                   },
-                  "Property": "s ghg target scp3"
+                  "Property": "s ghg3 target"
                 }
               },
-              "queryRef": "CORP_GHG DTbl_Scope3.s ghg target scp3",
-              "nativeQueryRef": "s1",
-              "displayName": "s1"
+              "queryRef": "CORP_GHG DTbl_Scope3.s ghg3 target",
+              "nativeQueryRef": "_s",
+              "displayName": "_s"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "CORP_GHG DTbl_Scope3"
-                        }
-                      },
-                      "Property": "_Target"
+                    "SourceRef": {
+                      "Entity": "CORP_GHG DTbl_Scope3"
                     }
                   },
-                  "Function": 0
+                  "Property": "_Target3"
                 }
               },
-              "queryRef": "Sum(CORP_GHG DTbl_Scope3._Target)",
-              "nativeQueryRef": "Sum of _Target",
+              "queryRef": "CORP_GHG DTbl_Scope3._Target3",
+              "nativeQueryRef": "Target",
               "displayName": "Target"
             }
           ]
@@ -144,13 +134,44 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "CORP_GHG DTbl_Scope3"
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Not": {
+                              "Expression": {
+                                "Comparison": {
+                                  "ComparisonKind": 0,
+                                  "Left": {
+                                    "Measure": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "CORP_GHG DTbl_Scope3"
+                                        }
+                                      },
+                                      "Property": "s ghg3 target"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "null"
+                                    }
+                                  }
+                                },
+                                "Annotations": {
+                                  "PowerBI.SQExprEvaluationKind": 1,
+                                  "PowerBI.SQExprTextOperatorOption": 10
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#66B512'"
+                            }
+                          }
                         }
-                      },
-                      "Property": "Dot Color Target GHG scp3"
+                      ]
                     }
                   }
                 }
@@ -165,7 +186,7 @@
                 }
               }
             ],
-            "metadata": "CORP_GHG DTbl_Scope3.s ghg actual scp3"
+            "metadata": "CORP_GHG DTbl_Scope3.s ghg3 target"
           }
         },
         {
@@ -174,13 +195,44 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "CORP_GHG DTbl_Scope3"
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Not": {
+                              "Expression": {
+                                "Comparison": {
+                                  "ComparisonKind": 0,
+                                  "Left": {
+                                    "Measure": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "CORP_GHG DTbl_Scope3"
+                                        }
+                                      },
+                                      "Property": "s ghg3 actual"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "null"
+                                    }
+                                  }
+                                },
+                                "Annotations": {
+                                  "PowerBI.SQExprEvaluationKind": 1,
+                                  "PowerBI.SQExprTextOperatorOption": 10
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#66B512'"
+                            }
+                          }
                         }
-                      },
-                      "Property": "Dot Color Target GHG scp3"
+                      ]
                     }
                   }
                 }
@@ -195,7 +247,7 @@
                 }
               }
             ],
-            "metadata": "CORP_GHG DTbl_Scope3.s ghg target scp3"
+            "metadata": "CORP_GHG DTbl_Scope3.s ghg3 actual"
           }
         }
       ],
@@ -275,6 +327,69 @@
       "columnFormatting": [
         {
           "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CORP_GHG DTbl_Scope3._Target3"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CORP_GHG DTbl_Scope3._Actual3"
+          }
+        },
+        {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "fontColor": {
               "solid": {
                 "color": {
@@ -284,13 +399,6 @@
                       "Percent": 0
                     }
                   }
-                }
-              }
-            },
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             },
@@ -303,60 +411,18 @@
             }
           },
           "selector": {
-            "metadata": "CORP_GHG DTbl_Scope3.s ghg actual scp3"
+            "metadata": "CORP_GHG DTbl_Scope3.s ghg3 actual"
           }
         },
         {
           "properties": {
-            "labelDisplayUnits": {
+            "styleHeader": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000D"
+                  "Value": "true"
                 }
               }
             },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Left'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Sum(CORP_GHG DTbl_Scope3._Actual)"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Sum(CORP_GHG DTbl_Scope3._Target)"
-          }
-        },
-        {
-          "properties": {
             "fontColor": {
               "solid": {
                 "color": {
@@ -369,16 +435,16 @@
                 }
               }
             },
-            "styleHeader": {
+            "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'Right'"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "CORP_GHG DTbl_Scope3.s ghg target scp3"
+            "metadata": "CORP_GHG DTbl_Scope3.s ghg3 target"
           }
         }
       ],
@@ -388,13 +454,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "256.277967832351D"
+                  "Value": "266.76836486016015D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "CORP_GHG DTbl_Scope3.s ghg actual scp3"
+            "metadata": "CORP_GHG DTbl_Scope3.s ghg3 actual"
           }
         },
         {
@@ -402,13 +468,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "376.5365024956375D"
+                  "Value": "306.5066895149703D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Sum(CORP_GHG DTbl_Scope3._Actual)"
+            "metadata": "CORP_GHG DTbl_Scope3.s ghg3 target"
           }
         },
         {
@@ -416,13 +482,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "43.897898570601484D"
+                  "Value": "112.11987854133015D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "CORP_GHG DTbl_Scope3.s ghg target scp3"
+            "metadata": "CORP_GHG DTbl_Scope3._Actual3"
           }
         }
       ]

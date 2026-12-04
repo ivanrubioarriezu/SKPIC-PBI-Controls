@@ -1,33 +1,47 @@
 table 'CORP_GHG DTbl_Scope1&2 (2)'
-	lineageTag: 07976241-9eb8-45c1-8af5-e00a7fcaf8a3
+	lineageTag: e23cc77d-20ea-48b3-8519-404c35587223
 
-	measure s1 = ```
+	measure _Actual2 = ```
+			
+			    CALCULATE(
+			        SUM('CORP_GHG DTbl_Scope1&2 (2)'[Value]),
+			        'CORP_GHG DTbl_Scope1&2 (2)'[Is_Target] = FALSE()
+			    )
+			```
+		lineageTag: 8e3b44bb-fabd-4910-b1f7-ab0ed0c547a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _Target2 = ```
+			
+			    CALCULATE(
+			        SUM('CORP_GHG DTbl_Scope1&2 (2)'[Value]),
+			        'CORP_GHG DTbl_Scope1&2 (2)'[Is_Target] = TRUE()
+			    )
+			```
+		lineageTag: bc988fa4-7732-4fba-983e-956a140fc88a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure s2_ = ```
 			
 			VAR anyValue =
 			    
-			       ('CORP_GHG DTbl_Scope1&2 (2)'[Actual2])
+			       ('CORP_GHG DTbl_Scope1&2 (2)'[_Actual2])
 			        
 			        
 			    
 			RETURN
 			    IF ( ISBLANK(anyValue), BLANK(), "●" )
 			```
-		lineageTag: 04d794cf-167f-4d7e-9127-bfba8a7f6e1f
-
-	measure Actual2 =
-			
-			IF (
-			    SELECTEDVALUE('CORP_GHG DTbl_Scope1&2 (2)'[Is_Target]) = FALSE(),
-			    SUM('CORP_GHG DTbl_Scope1&2 (2)'[Value])
-			)
-		lineageTag: a706f742-4cf0-47db-8369-375046672002
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		lineageTag: 9c5767c9-6010-4012-b234-c1d660dc6395
 
 	column Year
 		dataType: int64
+		isNullable: false
 		formatString: 0
-		lineageTag: 1fa9d1bd-4e58-4993-8250-61698f79d273
+		sourceProviderType: smallint
+		lineageTag: 933e1c4c-be98-4d55-bcd7-b2b3a9b8cf93
 		summarizeBy: sum
 		sourceColumn: Year
 
@@ -35,7 +49,9 @@ table 'CORP_GHG DTbl_Scope1&2 (2)'
 
 	column Scope
 		dataType: string
-		lineageTag: d98f80dd-3f6e-49cd-bcc1-5bcea96cdc1e
+		isNullable: false
+		sourceProviderType: nvarchar(64)
+		lineageTag: 202ee4e7-ea27-4210-8028-fe61d684385b
 		summarizeBy: none
 		sourceColumn: Scope
 
@@ -43,7 +59,9 @@ table 'CORP_GHG DTbl_Scope1&2 (2)'
 
 	column Division
 		dataType: string
-		lineageTag: a13a228f-4fff-40f4-9999-590de0d5f0ba
+		isNullable: false
+		sourceProviderType: nvarchar(64)
+		lineageTag: 7d41fb4d-3686-42dd-b67e-b57294860029
 		summarizeBy: none
 		sourceColumn: Division
 
@@ -51,7 +69,9 @@ table 'CORP_GHG DTbl_Scope1&2 (2)'
 
 	column Country
 		dataType: string
-		lineageTag: e61620c8-b922-42af-a264-f7b51ee8583b
+		isNullable: false
+		sourceProviderType: nvarchar(128)
+		lineageTag: 9262a4c7-2090-4d06-b5f1-14b949c29f25
 		summarizeBy: none
 		sourceColumn: Country
 
@@ -59,7 +79,9 @@ table 'CORP_GHG DTbl_Scope1&2 (2)'
 
 	column Site
 		dataType: string
-		lineageTag: 23c04989-06dd-48f9-bb58-abfeff1e4f28
+		isNullable: false
+		sourceProviderType: nvarchar(128)
+		lineageTag: ce3367df-634d-4c25-8085-255193c7ac0d
 		summarizeBy: none
 		sourceColumn: Site
 
@@ -67,7 +89,8 @@ table 'CORP_GHG DTbl_Scope1&2 (2)'
 
 	column Value
 		dataType: double
-		lineageTag: ada33a31-3a49-46bd-9f61-9e9fca81e6bb
+		sourceProviderType: decimal(38, 20)
+		lineageTag: 235104d7-55ca-4fa8-a58f-ba535f3b130b
 		summarizeBy: sum
 		sourceColumn: Value
 
@@ -75,21 +98,23 @@ table 'CORP_GHG DTbl_Scope1&2 (2)'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column Value_Py
+	column Value_PY
 		dataType: double
-		lineageTag: ec6547ff-2a0b-4c1e-ace4-15715b082b0d
+		sourceProviderType: decimal(38, 20)
+		lineageTag: 294e1231-4a4d-448b-9e28-8a2da8f7fcea
 		summarizeBy: sum
-		sourceColumn: Value_Py
+		sourceColumn: Value_PY
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column Value_By
+	column Value_BY
 		dataType: double
-		lineageTag: b57c8253-f0a7-407e-9c5c-25e54805051d
+		sourceProviderType: decimal(38, 20)
+		lineageTag: d4c33aca-9a7c-4977-a7a3-520df1b782e8
 		summarizeBy: sum
-		sourceColumn: Value_By
+		sourceColumn: Value_BY
 
 		annotation SummarizationSetBy = Automatic
 
@@ -97,7 +122,8 @@ table 'CORP_GHG DTbl_Scope1&2 (2)'
 
 	column Unit
 		dataType: string
-		lineageTag: 5993f1a4-634a-4d3b-94b5-c2a0c273c007
+		sourceProviderType: nvarchar(10)
+		lineageTag: 1312d9f7-a235-4cab-8566-2fc9ead4940b
 		summarizeBy: none
 		sourceColumn: Unit
 
@@ -105,8 +131,10 @@ table 'CORP_GHG DTbl_Scope1&2 (2)'
 
 	column Is_Target
 		dataType: boolean
+		isNullable: false
 		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 4a4c756b-fe39-4c9e-8cc3-8c0f1378c89c
+		sourceProviderType: bit
+		lineageTag: 3199d721-a9af-471f-b65b-1ef9e92a67be
 		summarizeBy: none
 		sourceColumn: Is_Target
 
@@ -115,14 +143,10 @@ table 'CORP_GHG DTbl_Scope1&2 (2)'
 	column Fiscal_Date
 		dataType: dateTime
 		formatString: Long Date
-		lineageTag: 1cc77919-0ad5-4521-9f15-4802e45cb3bf
+		sourceProviderType: date
+		lineageTag: 8e6ef552-19bd-4ba0-911f-8a3873f8ac35
 		summarizeBy: none
 		sourceColumn: Fiscal_Date
-
-		variation Variation
-			isDefault
-			relationship: aec0a96f-363c-4e36-b834-d1d425754352
-			defaultHierarchy: LocalDateTable_0659dc54-1cf0-4371-a091-aeafb81bbc92.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -130,105 +154,53 @@ table 'CORP_GHG DTbl_Scope1&2 (2)'
 
 	column Valid_From
 		dataType: dateTime
+		isNullable: false
 		formatString: General Date
-		lineageTag: 6ed8711a-8909-4d54-ae02-14577bf69cfa
+		sourceProviderType: datetime2
+		lineageTag: 9d34c71a-5554-4141-918b-bddfb1cdd388
 		summarizeBy: none
 		sourceColumn: Valid_From
-
-		variation Variation
-			isDefault
-			relationship: 670febe8-d58a-42bd-85d4-3837b1bacb6e
-			defaultHierarchy: LocalDateTable_0387b23c-2349-4201-94e0-3cf20b603b00.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
 	column Valid_To
 		dataType: dateTime
+		isNullable: false
 		formatString: General Date
-		lineageTag: d6e12f0c-65c6-4ce0-85e5-a8faa8a3136d
+		sourceProviderType: datetime2
+		lineageTag: 34a381d2-6e05-4b23-9ca8-1e067865c694
 		summarizeBy: none
 		sourceColumn: Valid_To
-
-		variation Variation
-			isDefault
-			relationship: 349a407c-8e9a-49e2-b485-94cb2dd90510
-			defaultHierarchy: LocalDateTable_973691ea-d2a1-4615-ad89-3f7ab05cce7e.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
 	column Is_Preliminary
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: f3dd9998-58d2-4240-9933-233c3e2f4abe
+		sourceProviderType: bit
+		lineageTag: 258a5443-830b-4173-b134-162bc729c0f9
 		summarizeBy: none
 		sourceColumn: Is_Preliminary
 
 		annotation SummarizationSetBy = Automatic
 
-	column Value_Rounded_By_50k
+	column Value_Rounded_by_50k
 		dataType: double
-		lineageTag: c5fb5980-dd8b-4fa3-8236-7f1e640b8491
+		sourceProviderType: decimal(38, 20)
+		lineageTag: 107b6f1b-5f54-49f6-874d-cef2fcdc1b6b
 		summarizeBy: sum
-		sourceColumn: Value_Rounded_By_50k
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column _Actual =
-			
-			IF (
-			    'CORP_GHG DTbl_Scope1&2 (2)'[Is_Target] = FALSE(),
-			    'CORP_GHG DTbl_Scope1&2 (2)'[Value]
-			)
-		lineageTag: 86430d39-fabd-49ae-8e9a-651092517372
-		summarizeBy: sum
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column _Target =
-			
-			IF (
-			    'CORP_GHG DTbl_Scope1&2 (2)'[Is_Target] = TRUE(),
-			    'CORP_GHG DTbl_Scope1&2 (2)'[Value]
-			)
-		lineageTag: f13db09a-75b9-446b-b2a3-25bb9d252aea
-		summarizeBy: sum
+		sourceColumn: Value_Rounded_by_50k
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition 'CORP_GHG DTbl_Scope1&2 (2)' = m
-		mode: import
-		source = ```
+		mode: directQuery
+		source =
 				let
-				    Source = Value.NativeQuery(Databricks.Catalogs(hostnameQAS, httpPathQAS, [Catalog=CatalogueQAS, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=CatalogueQAS,Kind="Database"]}[Data], 
-				    "SELECT
-				    year AS Year,
-				    scope AS Scope,
-				    division AS Division,
-				    country AS Country,
-				    site AS Site,
-				    value AS Value,
-				    value_py AS Value_Py,
-				    value_by AS Value_By,
-				    unit AS Unit,
-				    is_target AS Is_Target,
-				    fiscal_date AS Fiscal_Date,
-				    valid_from AS Valid_From,
-				    valid_to AS Valid_To,
-				    is_preliminary AS Is_Preliminary,
-				    value_rounded_by_50k AS Value_Rounded_By_50k
-				FROM generaldiscovery_intfc_sustainability_r.sus_skpic_corp_ghg_dmt_scope1_and_2_intfc_view"
-				    , null, [EnableFolding=true])
+				    Source = Sql.Database("sustsqlqa.database.windows.net", "sustsqlqadb"),
+				    #"CORP_GHG_DTbl_Scope1&2" = Source{[Schema="CORP_GHG",Item="DTbl_Scope1&2"]}[Data]
 				in
-				    Source
-				```
-
-	annotation PBI_NavigationStepName = Navigation
-
-	annotation PBI_ResultType = Exception
+				    #"CORP_GHG_DTbl_Scope1&2"
 

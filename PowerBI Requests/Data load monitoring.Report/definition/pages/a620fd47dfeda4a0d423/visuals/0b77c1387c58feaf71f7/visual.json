@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "0b77c1387c58feaf71f7",
   "position": {
     "x": 0,
@@ -24,11 +24,11 @@
                         "PropertyVariationSource": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
+                              "Entity": "Calendar"
                             }
                           },
                           "Name": "Variation",
-                          "Property": "Fiscal_Date"
+                          "Property": "Date"
                         }
                       },
                       "Hierarchy": "Date Hierarchy"
@@ -37,8 +37,8 @@
                   "Level": "Year"
                 }
               },
-              "queryRef": "PH_WH DTbl_AllUserAndCYPValues (2).Fiscal_Date.Variation.Date Hierarchy.Year",
-              "nativeQueryRef": "Fiscal_Date Year1",
+              "queryRef": "Calendar.Date.Variation.Date Hierarchy.Year",
+              "nativeQueryRef": "Date Year",
               "active": true
             },
             {
@@ -50,11 +50,11 @@
                         "PropertyVariationSource": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
+                              "Entity": "Calendar"
                             }
                           },
                           "Name": "Variation",
-                          "Property": "Fiscal_Date"
+                          "Property": "Date"
                         }
                       },
                       "Hierarchy": "Date Hierarchy"
@@ -63,8 +63,8 @@
                   "Level": "Month"
                 }
               },
-              "queryRef": "PH_WH DTbl_AllUserAndCYPValues (2).Fiscal_Date.Variation.Date Hierarchy.Month",
-              "nativeQueryRef": "Fiscal_Date Month1",
+              "queryRef": "Calendar.Date.Variation.Date Hierarchy.Month",
+              "nativeQueryRef": "Date Month",
               "active": true
             }
           ]
@@ -79,11 +79,12 @@
                       "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
                     }
                   },
-                  "Property": "h2"
+                  "Property": "h2Act"
                 }
               },
-              "queryRef": "PH_WH DTbl_AllUserAndCYPValues (2).h2",
-              "nativeQueryRef": "h2"
+              "queryRef": "PH_WH DTbl_AllUserAndCYPValues (2).h2Act",
+              "nativeQueryRef": "_",
+              "displayName": "_"
             },
             {
               "field": {
@@ -95,14 +96,14 @@
                           "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
                         }
                       },
-                      "Property": "User_Value_Actual_Ytd"
+                      "Property": "User_Value_Actual_YtD"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Actual_Ytd)",
-              "nativeQueryRef": "ACT YTD",
+              "queryRef": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Actual_YtD)",
+              "nativeQueryRef": "ACT YTD1",
               "displayName": "ACT YTD"
             },
             {
@@ -113,11 +114,11 @@
                       "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
                     }
                   },
-                  "Property": "h2"
+                  "Property": "h2py"
                 }
               },
-              "queryRef": "PH_WH DTbl_AllUserAndCYPValues (2).h2",
-              "nativeQueryRef": "h2"
+              "queryRef": "PH_WH DTbl_AllUserAndCYPValues (2).h2py",
+              "nativeQueryRef": "h2py"
             },
             {
               "field": {
@@ -129,14 +130,14 @@
                           "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
                         }
                       },
-                      "Property": "User_Value_Actual_Pytd"
+                      "Property": "User_Value_Actual_PYtD"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Actual_Pytd)",
-              "nativeQueryRef": "Plan YTD",
+              "queryRef": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Actual_PYtD)",
+              "nativeQueryRef": "Plan YTD1",
               "displayName": "Plan YTD"
             },
             {
@@ -147,11 +148,11 @@
                       "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
                     }
                   },
-                  "Property": "h2"
+                  "Property": "h21"
                 }
               },
-              "queryRef": "PH_WH DTbl_AllUserAndCYPValues (2).h2",
-              "nativeQueryRef": "h2"
+              "queryRef": "PH_WH DTbl_AllUserAndCYPValues (2).h21",
+              "nativeQueryRef": "h21"
             },
             {
               "field": {
@@ -163,14 +164,14 @@
                           "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
                         }
                       },
-                      "Property": "User_Value_Forecast1_Ytd"
+                      "Property": "User_Value_Forecast1_YtD"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Forecast1_Ytd)",
-              "nativeQueryRef": "FC1 YTD",
+              "queryRef": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Forecast1_YtD)",
+              "nativeQueryRef": "FC1 YTD1",
               "displayName": "FC1 YTD"
             },
             {
@@ -181,11 +182,11 @@
                       "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
                     }
                   },
-                  "Property": "h2"
+                  "Property": "h22"
                 }
               },
-              "queryRef": "PH_WH DTbl_AllUserAndCYPValues (2).h2",
-              "nativeQueryRef": "h2"
+              "queryRef": "PH_WH DTbl_AllUserAndCYPValues (2).h22",
+              "nativeQueryRef": "h22"
             },
             {
               "field": {
@@ -197,14 +198,14 @@
                           "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
                         }
                       },
-                      "Property": "User_Value_Forecast2_Ytd"
+                      "Property": "User_Value_Forecast2_YtD"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Forecast2_Ytd)",
-              "nativeQueryRef": "FC2 YTD",
+              "queryRef": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Forecast2_YtD)",
+              "nativeQueryRef": "FC2 YTD1",
               "displayName": "FC2 YTD"
             },
             {
@@ -215,11 +216,11 @@
                       "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
                     }
                   },
-                  "Property": "h2"
+                  "Property": "h23"
                 }
               },
-              "queryRef": "PH_WH DTbl_AllUserAndCYPValues (2).h2",
-              "nativeQueryRef": "h2"
+              "queryRef": "PH_WH DTbl_AllUserAndCYPValues (2).h23",
+              "nativeQueryRef": "h23"
             },
             {
               "field": {
@@ -231,14 +232,14 @@
                           "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
                         }
                       },
-                      "Property": "User_Value_Forecast3_Ytd"
+                      "Property": "User_Value_Forecast3_YtD"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Forecast3_Ytd)",
-              "nativeQueryRef": "FC3 YTD",
+              "queryRef": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Forecast3_YtD)",
+              "nativeQueryRef": "FC3 YTD1",
               "displayName": "FC3 YTD"
             }
           ]
@@ -253,7 +254,7 @@
         "levels": [
           {
             "queryRefs": [
-              "PH_WH DTbl_AllUserAndCYPValues (2).Fiscal_Date.Variation.Date Hierarchy.Year"
+              "Calendar.Date.Variation.Date Hierarchy.Year"
             ],
             "isCollapsed": true,
             "identityKeys": [
@@ -261,7 +262,7 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "LocalDateTable_cdbf20b7-baec-42fd-bf19-a562fac4e6c1"
+                      "Entity": "LocalDateTable_2f33a4fb-bdd5-4c87-923e-3592696c2917"
                     }
                   },
                   "Property": "Year"
@@ -272,7 +273,7 @@
           },
           {
             "queryRefs": [
-              "PH_WH DTbl_AllUserAndCYPValues (2).Fiscal_Date.Variation.Date Hierarchy.Month"
+              "Calendar.Date.Variation.Date Hierarchy.Month"
             ],
             "isCollapsed": true,
             "isPinned": true
@@ -334,7 +335,127 @@
                 }
               }
             ],
-            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h2"
+            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h2Act"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
+                        }
+                      },
+                      "Property": "Dot Color ph QA"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h2py"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
+                        }
+                      },
+                      "Property": "Dot Color ph QA"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h21"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
+                        }
+                      },
+                      "Property": "Dot Color ph QA"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h22"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PH_WH DTbl_AllUserAndCYPValues (2)"
+                        }
+                      },
+                      "Property": "Dot Color ph QA"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h23"
           }
         }
       ],
@@ -430,7 +551,7 @@
             }
           },
           "selector": {
-            "metadata": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Actual_Ytd)"
+            "metadata": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Actual_YtD)"
           }
         },
         {
@@ -451,7 +572,7 @@
             }
           },
           "selector": {
-            "metadata": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Actual_Pytd)"
+            "metadata": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Actual_PYtD)"
           }
         },
         {
@@ -472,7 +593,7 @@
             }
           },
           "selector": {
-            "metadata": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Forecast1_Ytd)"
+            "metadata": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Forecast1_YtD)"
           }
         },
         {
@@ -493,7 +614,7 @@
             }
           },
           "selector": {
-            "metadata": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Forecast2_Ytd)"
+            "metadata": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Forecast2_YtD)"
           }
         },
         {
@@ -514,7 +635,7 @@
             }
           },
           "selector": {
-            "metadata": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Forecast3_Ytd)"
+            "metadata": "Sum(PH_WH DTbl_AllUserAndCYPValues (2).User_Value_Forecast3_YtD)"
           }
         },
         {
@@ -547,7 +668,139 @@
             }
           },
           "selector": {
-            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h2"
+            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h2Act"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h2py"
+          }
+        },
+        {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h21"
+          }
+        },
+        {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h22"
+          }
+        },
+        {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h23"
           }
         }
       ],
@@ -557,13 +810,55 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "86.88882295596152D"
+                  "Value": "69.49197940264759D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h2"
+            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h2Act"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "133.87404008025274D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h2py"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.4030591708037D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h21"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77.33503287266872D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PH_WH DTbl_AllUserAndCYPValues (2).h22"
           }
         }
       ]
