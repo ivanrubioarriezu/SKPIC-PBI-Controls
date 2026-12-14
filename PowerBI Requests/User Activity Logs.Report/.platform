@@ -5,7 +5,7 @@
     "displayName": "User Activity Logs"
   },
   "config": {
-    "version": "2.1",
+    "version": "2.0",
     "logicalId": "a89e5b13-8206-9ee0-4289-e632833df13c"
   }
 }
