@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "6347ff832594744253b9",
   "position": {
     "x": 386.59531178086195,
@@ -23,11 +23,11 @@
                       "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
                     }
                   },
-                  "Property": "Value_Type_Base"
+                  "Property": "Value_Type_Target"
                 }
               },
-              "queryRef": "Stored Procedure CS_SHF DMF_YtY_Diff_Type.Value_Type_Base",
-              "nativeQueryRef": "Value_Type_Base",
+              "queryRef": "Stored Procedure CS_SHF DMF_YtY_Diff_Type.Value_Type_Target",
+              "nativeQueryRef": "Value_Type_Target",
               "active": true
             }
           ]

@@ -348,15 +348,49 @@ table 'stored procedureCS_SHF DMF_Diff_VegSeeds'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column OPTIME
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7758af01-1f88-4ff7-89bb-acadbed3a0ca
+		summarizeBy: none
+		sourceColumn: OPTIME
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPSYS
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c0ea8466-f4d4-4340-9d5d-36bd1ef42368
+		summarizeBy: none
+		sourceColumn: OPSYS
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPTYPE
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 738c84bb-9a34-4fb3-bcfe-631653dedffb
+		summarizeBy: none
+		sourceColumn: OPTYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DBX_OPTIME
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: de033e5e-c4a3-45ea-8156-f794397ae6b7
+		summarizeBy: none
+		sourceColumn: DBX_OPTIME
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'stored procedureCS_SHF DMF_Diff_VegSeeds' = m
 		mode: directQuery
 		source =
 				let
-				    Source = Sql.Database("sustsqlprod.database.windows.net", "sustsqlproddb"),
-				    CS_SHF_DMF_Diff_VegSeeds = Source{[Schema="CS_SHF",Item="DMF_Diff_VegSeeds"]}[Data],
-				    #"Invoked FunctionCS_SHF_DMF_Diff_VegSeeds1" = CS_SHF_DMF_Diff_VegSeeds(2025008, "ACT", 2026008, "ACT")
+				    Source = Value.NativeQuery(Databricks.Catalogs(hostname, httpPath, [Catalog=Catalogue, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]){[Name=Catalogue,Kind="Database"]}[Data], "SELECT * FROM generaldiscovery_sustainability.skpic_cs_shf_dmt_yty_diff_vegseeds_act", null, [EnableFolding=true])
 				in
-				    #"Invoked FunctionCS_SHF_DMF_Diff_VegSeeds1"
+				    Source
 
 	annotation PBI_NavigationStepName = Navigation
 

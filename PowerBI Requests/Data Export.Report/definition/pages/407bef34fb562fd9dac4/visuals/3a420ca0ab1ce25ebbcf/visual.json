@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "3a420ca0ab1ce25ebbcf",
   "position": {
     "x": 0,
@@ -15,6 +15,20 @@
       "queryState": {
         "Values": {
           "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "Stored Procedure CS_SHF DMF_YtY_Diff_Type.Region",
+              "nativeQueryRef": "Region"
+            },
             {
               "field": {
                 "Column": {
@@ -59,17 +73,53 @@
             },
             {
               "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
+                        }
+                      },
+                      "Property": "Fiscal_Period_trg"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Fiscal_Period_trg)",
+              "nativeQueryRef": "Fiscal_Period_base",
+              "displayName": "Fiscal_Period_base"
+            },
+            {
+              "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
                     }
                   },
-                  "Property": "Region"
+                  "Property": "Value_Type_Target"
                 }
               },
-              "queryRef": "Stored Procedure CS_SHF DMF_YtY_Diff_Type.Region",
-              "nativeQueryRef": "Region"
+              "queryRef": "Stored Procedure CS_SHF DMF_YtY_Diff_Type.Value_Type_Target",
+              "nativeQueryRef": "Value_Type_base",
+              "displayName": "Value_Type_base"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
+                    }
+                  },
+                  "Property": "Value_Type_Base"
+                }
+              },
+              "queryRef": "Stored Procedure CS_SHF DMF_YtY_Diff_Type.Value_Type_Base",
+              "nativeQueryRef": "Value_Type_Target1",
+              "displayName": "Value_Type_Target"
             },
             {
               "field": {
@@ -81,55 +131,15 @@
                           "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
                         }
                       },
-                      "Property": "Average_Bayer_Farmer_Spend_Diff"
+                      "Property": "Netsales_EUR_trg"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Average_Bayer_Farmer_Spend_Diff)",
-              "nativeQueryRef": "Average_Bayer_Farmer_Spend_Diff",
-              "displayName": "Average_Bayer_Farmer_Spend_Diff"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
-                        }
-                      },
-                      "Property": "Average_Bayer_Farmer_Spend_Diff_Rel"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Average_Bayer_Farmer_Spend_Diff_Rel)",
-              "nativeQueryRef": "Average_Bayer_Farmer_Spend_Diff_Rel",
-              "displayName": "Average_Bayer_Farmer_Spend_Diff_Rel"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
-                        }
-                      },
-                      "Property": "Average_Bayer_Farmer_Spend_EUR_base"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Average_Bayer_Farmer_Spend_EUR_base)",
-              "nativeQueryRef": "Average_Bayer_Farmer_Spend_EUR_base",
-              "displayName": "Average_Bayer_Farmer_Spend_EUR_base"
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Netsales_EUR_trg)",
+              "nativeQueryRef": "Netsales_EUR_base",
+              "displayName": "Netsales_EUR_base"
             },
             {
               "field": {
@@ -148,7 +158,167 @@
                 }
               },
               "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Average_Bayer_Farmer_Spend_EUR_trg)",
-              "nativeQueryRef": "Average_Bayer_Farmer_Spend_EUR_trg",
+              "nativeQueryRef": "Average_Bayer_Farmer_Spend_EUR_base",
+              "displayName": "Average_Bayer_Farmer_Spend_EUR_base"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
+                        }
+                      },
+                      "Property": "Avg_Farm_Size_ha_trg"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Avg_Farm_Size_ha_trg)",
+              "nativeQueryRef": "Avg_Farm_Size_ha_base",
+              "displayName": "Avg_Farm_Size_ha_base"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
+                        }
+                      },
+                      "Property": "SH_Share_trg"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.SH_Share_trg)",
+              "nativeQueryRef": "SH_Share_base",
+              "displayName": "SH_Share_base"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
+                        }
+                      },
+                      "Property": "Number_of_Farmers_trg"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Number_of_Farmers_trg)",
+              "nativeQueryRef": "Number_of_Farmers_base",
+              "displayName": "Number_of_Farmers_base"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
+                        }
+                      },
+                      "Property": "Number_of_Unique_SH_Farmers_trg"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Number_of_Unique_SH_Farmers_trg)",
+              "nativeQueryRef": "Number_of_Unique_SH_Farmers_base",
+              "displayName": "Number_of_Unique_SH_Farmers_base"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
+                        }
+                      },
+                      "Property": "SH_Farmer_trg"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.SH_Farmer_trg)",
+              "nativeQueryRef": "SH_Farmer_base",
+              "displayName": "SH_Farmer_base"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
+                        }
+                      },
+                      "Property": "Fiscal_Period_Base"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Fiscal_Period_Base)",
+              "nativeQueryRef": "Fiscal_Period_trg1",
+              "displayName": "Fiscal_Period_trg"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
+                        }
+                      },
+                      "Property": "Netsales_EUR_base"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Netsales_EUR_base)",
+              "nativeQueryRef": "Netsales_EUR_trg1",
+              "displayName": "Netsales_EUR_trg"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
+                        }
+                      },
+                      "Property": "Average_Bayer_Farmer_Spend_EUR_base"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Average_Bayer_Farmer_Spend_EUR_base)",
+              "nativeQueryRef": "Average_Bayer_Farmer_Spend_EUR_trg1",
               "displayName": "Average_Bayer_Farmer_Spend_EUR_trg"
             },
             {
@@ -168,27 +338,7 @@
                 }
               },
               "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Avg_Farm_Size_ha_base)",
-              "nativeQueryRef": "Avg_Farm_Size_ha_base",
-              "displayName": "Avg_Farm_Size_ha_base"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
-                        }
-                      },
-                      "Property": "Avg_Farm_Size_ha_trg"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Avg_Farm_Size_ha_trg)",
-              "nativeQueryRef": "Avg_Farm_Size_ha_trg",
+              "nativeQueryRef": "Avg_Farm_Size_ha_trg1",
               "displayName": "Avg_Farm_Size_ha_trg"
             },
             {
@@ -201,15 +351,15 @@
                           "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
                         }
                       },
-                      "Property": "Fiscal_Period_Base"
+                      "Property": "SH_Share_base"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Fiscal_Period_Base)",
-              "nativeQueryRef": "Fiscal_Period_Base",
-              "displayName": "Fiscal_Period_Base"
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.SH_Share_base)",
+              "nativeQueryRef": "SH_Share_trg1",
+              "displayName": "SH_Share_trg"
             },
             {
               "field": {
@@ -221,15 +371,55 @@
                           "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
                         }
                       },
-                      "Property": "Fiscal_Period_trg"
+                      "Property": "Number_of_Farmers_base"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Fiscal_Period_trg)",
-              "nativeQueryRef": "Fiscal_Period_tgr",
-              "displayName": "Fiscal_Period_tgr"
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Number_of_Farmers_base)",
+              "nativeQueryRef": "Number_of_Farmers_trg1",
+              "displayName": "Number_of_Farmers_trg"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
+                        }
+                      },
+                      "Property": "Number_of_Unique_SH_Farmers_base"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Number_of_Unique_SH_Farmers_base)",
+              "nativeQueryRef": "Number_of_Unique_SH_Farmers_trg1",
+              "displayName": "Number_of_Unique_SH_Farmers_trg"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
+                        }
+                      },
+                      "Property": "SH_Farmer_base"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.SH_Farmer_base)",
+              "nativeQueryRef": "SH_Farmer_trg1",
+              "displayName": "SH_Farmer_trg"
             },
             {
               "field": {
@@ -281,15 +471,15 @@
                           "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
                         }
                       },
-                      "Property": "Netsales_EUR_base"
+                      "Property": "Average_Bayer_Farmer_Spend_Diff"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Netsales_EUR_base)",
-              "nativeQueryRef": "Netsales_EUR_base",
-              "displayName": "Netsales_EUR_base"
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Average_Bayer_Farmer_Spend_Diff)",
+              "nativeQueryRef": "Average_Bayer_Farmer_Spend_Diff",
+              "displayName": "Average_Bayer_Farmer_Spend_Diff"
             },
             {
               "field": {
@@ -301,175 +491,15 @@
                           "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
                         }
                       },
-                      "Property": "Netsales_EUR_trg"
+                      "Property": "Average_Bayer_Farmer_Spend_Diff_Rel"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Netsales_EUR_trg)",
-              "nativeQueryRef": "Netsales_EUR_trg",
-              "displayName": "Netsales_EUR_trg"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
-                        }
-                      },
-                      "Property": "Number_of_Farmers_base"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Number_of_Farmers_base)",
-              "nativeQueryRef": "Number_of_Farmers_base",
-              "displayName": "Number_of_Farmers_base"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
-                        }
-                      },
-                      "Property": "Number_of_Farmers_trg"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Number_of_Farmers_trg)",
-              "nativeQueryRef": "Number_of_Farmers_trg",
-              "displayName": "Number_of_Farmers_trg"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
-                        }
-                      },
-                      "Property": "Number_of_Unique_SH_Farmers_base"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Number_of_Unique_SH_Farmers_base)",
-              "nativeQueryRef": "Number_of_Unique_SH_Farmers_base",
-              "displayName": "Number_of_Unique_SH_Farmers_base"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
-                        }
-                      },
-                      "Property": "Number_of_Unique_SH_Farmers_trg"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Number_of_Unique_SH_Farmers_trg)",
-              "nativeQueryRef": "Number_of_Unique_SH_Farmers_trg",
-              "displayName": "Number_of_Unique_SH_Farmers_trg"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
-                        }
-                      },
-                      "Property": "SH_Farmer_base"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.SH_Farmer_base)",
-              "nativeQueryRef": "SH_Farmer_base",
-              "displayName": "SH_Farmer_base"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
-                        }
-                      },
-                      "Property": "SH_Farmer_trg"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.SH_Farmer_trg)",
-              "nativeQueryRef": "SH_Farmer_trg",
-              "displayName": "SH_Farmer_trg"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
-                        }
-                      },
-                      "Property": "SH_Share_base"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.SH_Share_base)",
-              "nativeQueryRef": "SH_Share_base",
-              "displayName": "SH_Share_base"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
-                        }
-                      },
-                      "Property": "SH_Share_trg"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.SH_Share_trg)",
-              "nativeQueryRef": "SH_Share_trg",
-              "displayName": "SH_Share_trg"
+              "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.Average_Bayer_Farmer_Spend_Diff_Rel)",
+              "nativeQueryRef": "Average_Bayer_Farmer_Spend_Diff_Rel",
+              "displayName": "Average_Bayer_Farmer_Spend_Diff_Rel"
             },
             {
               "field": {
@@ -510,34 +540,6 @@
               "queryRef": "Sum(Stored Procedure CS_SHF DMF_YtY_Diff_Type.SHF_Diff_Rel)",
               "nativeQueryRef": "SHF_Diff_Rel",
               "displayName": "SHF_Diff_Rel"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
-                    }
-                  },
-                  "Property": "Value_Type_Base"
-                }
-              },
-              "queryRef": "Stored Procedure CS_SHF DMF_YtY_Diff_Type.Value_Type_Base",
-              "nativeQueryRef": "Value_Type_Base"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Stored Procedure CS_SHF DMF_YtY_Diff_Type"
-                    }
-                  },
-                  "Property": "Value_Type_Target"
-                }
-              },
-              "queryRef": "Stored Procedure CS_SHF DMF_YtY_Diff_Type.Value_Type_Target",
-              "nativeQueryRef": "Value_Type_Target"
             }
           ]
         }

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "1deed69804dd20c7ba2d",
   "position": {
     "x": 378.77032746714173,
@@ -23,11 +23,11 @@
                       "Entity": "stored procedureCS_SHF DMF_Diff_VegSeeds"
                     }
                   },
-                  "Property": "Value_Type_Base"
+                  "Property": "Value_Type_Target"
                 }
               },
-              "queryRef": "stored procedureCS_SHF DMF_Diff_VegSeeds.Value_Type_Base",
-              "nativeQueryRef": "Value_Type_Base",
+              "queryRef": "stored procedureCS_SHF DMF_Diff_VegSeeds.Value_Type_Target",
+              "nativeQueryRef": "Value_Type_Target",
               "active": true
             }
           ]

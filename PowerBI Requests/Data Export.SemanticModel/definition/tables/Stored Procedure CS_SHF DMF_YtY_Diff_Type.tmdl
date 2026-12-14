@@ -295,15 +295,49 @@ table 'Stored Procedure CS_SHF DMF_YtY_Diff_Type'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column OPTIME
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 370af72c-3f1f-4d0c-9d9d-8217920600c3
+		summarizeBy: none
+		sourceColumn: OPTIME
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPSYS
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bc243264-4602-4887-8600-9b0a75dfccde
+		summarizeBy: none
+		sourceColumn: OPSYS
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPTYPE
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 272be8c6-e536-4efa-aa7d-baa6ecf16ff1
+		summarizeBy: none
+		sourceColumn: OPTYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DBX_OPTIME
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 80fb82a9-b8f4-4c07-8c38-d482a6ced6ec
+		summarizeBy: none
+		sourceColumn: DBX_OPTIME
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Stored Procedure CS_SHF DMF_YtY_Diff_Type' = m
 		mode: directQuery
 		source =
 				let
-				    Source = Sql.Database("sustsqlprod.database.windows.net", "sustsqlproddb"),
-				    CS_SHF_DMF_YtY_Diff_Type = Source{[Schema="CS_SHF",Item="DMF_YtY_Diff_Type"]}[Data],
-				    #"Invoked FunctionCS_SHF_DMF_YtY_Diff_Type1" = CS_SHF_DMF_YtY_Diff_Type(2025008, "ACT", 2026008, "ACT")
+				    Source = Value.NativeQuery(Databricks.Catalogs(hostname, httpPath, [Catalog=Catalogue, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]){[Name=Catalogue,Kind="Database"]}[Data], "SELECT * FROM generaldiscovery_sustainability.skpic_cs_shf_dmt_yty_diff_act", null, [EnableFolding=true])
 				in
-				    #"Invoked FunctionCS_SHF_DMF_YtY_Diff_Type1"
+				    Source
 
 	annotation PBI_NavigationStepName = Navigation
 
