@@ -388,7 +388,7 @@ table 'stored procedureCS_SHF DMF_Diff_VegSeeds'
 		mode: directQuery
 		source =
 				let
-				    Source = Value.NativeQuery(Databricks.Catalogs(hostname, httpPath, [Catalog=Catalogue, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]){[Name=Catalogue,Kind="Database"]}[Data], "SELECT * FROM generaldiscovery_sustainability.skpic_cs_shf_dmt_yty_diff_vegseeds_act", null, [EnableFolding=true])
+				    Source = Value.NativeQuery(Databricks.Catalogs(hostname, httpPath, [Catalog=Catalogue, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]){[Name=Catalogue,Kind="Database"]}[Data], "SELECT * EXCEPT (Netsales_Diff, Average_Bayer_Farmer_Spend_Diff, Number_of_growers_Diff, SHF_Diff), -Netsales_Diff AS Netsales_Diff, -Average_Bayer_Farmer_Spend_Diff AS Average_Bayer_Farmer_Spend_Diff, -Number_of_growers_Diff AS Number_of_growers_Diff, -SHF_Diff AS SHF_Diff FROM generaldiscovery_sustainability.skpic_cs_shf_dmt_yty_diff_vegseeds_act", null, [EnableFolding=true])
 				in
 				    Source
 
